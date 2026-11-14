@@ -6,7 +6,9 @@ and keeps every record in one place.
 The guide is **Coo**, the mama bird. **Bo** is the papa bird and **Pip** is the child,
 who grows from an egg into a schoolchild as the family moves through each stage.
 
-![Coo screens](docs/screenshots/02-journey.png)
+<img src="docs/screenshots/02-journey.png" width="260" alt="Journey screen"> <img src="docs/screenshots/03-step.png" width="260" alt="Step screen"> <img src="docs/screenshots/05-vault.png" width="260" alt="Vault screen">
+
+Built with **Flutter** for Android, iOS and the web.
 
 ## Version 1: what's in it
 
@@ -19,7 +21,8 @@ who grows from an egg into a schoolchild as the family moves through each stage.
 | **Calendar** | The next 12 months: what's due now, then each month's steps, with booked appointments highlighted. |
 | **Family** | Profile and details, the big life events ("We're expecting", "Our baby has arrived") that move the journey on, a guidance disclaimer, and delete-all-data. |
 
-The journey has 53 steps across 6 stages, in `src/lib/journey/content.ts`.
+All dates are chosen with the native date picker. The journey has 53 steps across
+6 stages, in `lib/data/content.dart`.
 
 ### Important limits of v1
 
@@ -27,52 +30,52 @@ The journey has 53 steps across 6 stages, in `src/lib/journey/content.ts`.
   countries. Anything that varies by country (vaccine schedules, registration deadlines,
   school intake) is flagged in the app. Before a public launch, a qualified clinician
   must review every step and the content must be localised for each launch country.
-- **Data stays on the device only** (AsyncStorage). There are no accounts, no sync
+- **Data stays on the device only** (SharedPreferences). There are no accounts, no sync
   between partners and no backup yet. Deleting the app deletes the data.
-- **Dates are typed** as `YYYY-MM-DD`. A native date picker is on the roadmap.
 - **One child per family.**
 
 ## Run it
 
-Requirements: Node 20+ and npm.
+Requirements: Flutter 3.50 or later (Dart 3.14).
 
 ```bash
-npm install
-npm start          # then press i (iOS simulator), a (Android) or w (web)
+flutter pub get
+flutter run              # pick an Android emulator, iOS simulator, a phone, or Chrome
+flutter test             # unit tests for dates and the journey engine, plus UI tests
+flutter analyze          # static checks
+flutter build apk        # Android
+flutter build ipa        # iOS (needs a Mac with Xcode)
+flutter build web        # web
 ```
 
-On a phone, install **Expo Go** and scan the QR code.
-
-```bash
-npm test           # unit tests for dates and the journey engine
-npm run typecheck  # TypeScript
-npx expo lint      # ESLint
-npm run export:web # static web build in dist/
-```
+Material widgets come from the standalone `material_ui` package (Flutter's Material
+library moved out of the core framework), so import `package:material_ui/material_ui.dart`
+rather than `package:flutter/material.dart`.
 
 ## How it's built
 
-- **Expo SDK 58** (React Native, TypeScript, React Compiler) with **Expo Router**
-- **zustand** with AsyncStorage persistence for the profile, step progress and Vault records
-- **react-native-svg** for the bird characters and icons
-- **Plus Jakarta Sans** font
+- **Flutter** with `material_ui`, using plain `Navigator` routes and a bottom `NavigationBar`
+- **provider** + a `ChangeNotifier` store, saved with **shared_preferences**
+- **flutter_svg** for the bird characters
+- **Plus Jakarta Sans** font, bundled in `assets/fonts` (SIL Open Font License)
 
 ```
-src/
-  app/                    screens (Expo Router)
-    onboarding.tsx
-    (tabs)/               Journey, Vault, Calendar, Family
-    step/[id].tsx         step detail
-    vault/[category].tsx  records in one category
-    record/new.tsx        add a record (modal)
-  components/             characters, icons, UI kit, stage art
-  constants/theme.ts      colours, fonts, spacing
-  lib/
-    dates.ts              calendar-day maths (time-zone safe)
-    journey/content.ts    stages and steps (the guidance)
-    journey/engine.ts     works out what's due, overdue, upcoming
-    store.ts              persisted app state
-    demo.ts               sample family
+lib/
+  main.dart               start-up: loads saved data, provides the store
+  app.dart                MaterialApp, onboarding gate, bottom tabs
+  theme.dart              colours, text styles, Material theme
+  data/
+    dates.dart            calendar-day maths (time-zone safe)
+    models.dart           profile, steps, progress, Vault records
+    content.dart          stages and steps (the guidance)
+    engine.dart           works out what's due, overdue, upcoming
+    store.dart            app state and saving
+    demo.dart             sample family
+  widgets/                characters, UI kit, stage art, step cards
+  screens/                onboarding, journey, step, vault, new record, calendar, family
+test/
+  engine_test.dart        16 tests for dates, content and the engine
+  app_test.dart           6 UI tests for the main flows
 ```
 
 ### How the journey engine works
