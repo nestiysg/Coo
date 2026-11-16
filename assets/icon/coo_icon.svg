@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#FFE9DC"/>
+      <stop offset="1" stop-color="#FFBFA9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.45">
+      <stop offset="0" stop-color="#FFF8F1" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFF8F1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="egg" cx="0.36" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#FFF3E2"/>
+      <stop offset="1" stop-color="#F6CFA8"/>
+    </radialGradient>
+    <linearGradient id="nest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F97B6C"/>
+      <stop offset="1" stop-color="#E04F4C"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF9C8B"/>
+      <stop offset="1" stop-color="#F06F63"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#C2504A" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="512" cy="430" r="420" fill="url(#glow)"/>
+  <ellipse cx="512" cy="842" rx="300" ry="36" fill="#C2504A" opacity="0.16"/>
+  <g filter="url(#soft)">
+    <!-- egg -->
+    <path d="M512 176 C392 176 318 362 318 498 C318 622 406 698 512 698 C618 698 706 622 706 498 C706 362 632 176 512 176 Z" fill="url(#egg)" stroke="#F2BE98" stroke-width="6"/>
+  </g>
+  <path d="M418 294 C442 250 472 225 503 218" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <!-- heart -->
+  <path d="M512 520 C512 520 440 472 440 428 C440 398 463 380 487 380 C501 380 509 387 512 394 C515 387 523 380 537 380 C561 380 584 398 584 428 C584 472 512 520 512 520 Z" fill="#FF6B5D"/>
+  <!-- nest -->
+  <g filter="url(#soft)">
+    <path d="M196 588 C220 740 350 836 512 836 C674 836 804 740 828 588 Z" fill="url(#nest)"/>
+    <rect x="176" y="552" width="672" height="86" rx="43" fill="url(#rim)"/>
+  </g>
+  <!-- twigs woven into the nest -->
+  <g stroke="#FFFFFF" stroke-linecap="round" fill="none">
+    <path d="M226 594 C330 574 420 604 520 588 C610 574 700 600 800 590" stroke-width="12" stroke-opacity="0.5"/>
+    <path d="M262 676 C360 712 470 700 560 716 C640 728 712 706 770 680" stroke-width="13" stroke-opacity="0.32"/>
+    <path d="M330 764 C420 792 520 776 604 790 C650 798 690 786 710 772" stroke-width="12" stroke-opacity="0.26"/>
+    <path d="M820 566 L872 532 M806 612 L866 622 M204 566 L152 536 M218 612 L158 626" stroke="#E86A5E" stroke-width="16"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#FFFFFF">
+    <path d="M782 214 l16 38 38 16 -38 16 -16 38 -16 -38 -38 -16 38 -16z"/>
+    <path d="M232 300 l10 24 24 10 -24 10 -10 24 -10 -24 -24 -10 24 -10z" opacity="0.85"/>
+  </g>
+</svg>

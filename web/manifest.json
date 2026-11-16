@@ -1,0 +1,35 @@
+{
+    "name": "Coo",
+    "short_name": "Coo",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#FFF6EE",
+    "theme_color": "#FF5A4E",
+    "description": "Coo guides parents from planning a baby to the first day of school.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
