@@ -91,6 +91,30 @@ From the family's dates and today's date, every step gets one status: `done`,
 `upcoming`, `past` (an earlier stage) or `unavailable`. The engine is a set of
 pure functions, so it is fully unit-tested.
 
+## TestFlight (iPhone builds)
+
+Coo uploads to TestFlight the same way as My Wallet: `.github/workflows/ios-testflight.yml` builds the
+app on GitHub's Macs and sends it to App Store Connect. It **never runs on its own**. It runs only when
+a tag named `testflight-<anything>` is pushed (for example `testflight-1.0.0-1`), or from
+**Actions › iOS TestFlight › Run workflow** once the workflow is on `main`. Each run uses the
+GitHub run number as the build number.
+
+- App ID (bundle ID): `com.nestiy.coo` (Android: `com.nestiy.coo`), Apple team `R3Q895HZ3L`.
+- Repository secrets (Settings › Secrets and variables › Actions): the same Apple Distribution
+  certificate and App Store Connect API key as My Wallet and My Grocery, plus Coo's own App Store
+  provisioning profile:
+
+| Secret | What it is |
+|---|---|
+| `APPLE_CERTIFICATE_P12_BASE64` | Apple Distribution certificate (.p12), base64 |
+| `APPLE_CERTIFICATE_PASSWORD` | the password chosen when exporting the .p12 |
+| `APPLE_PROVISIONING_PROFILE_BASE64` | App Store profile for `com.nestiy.coo`, base64 |
+| `APP_STORE_CONNECT_KEY_ID` | App Store Connect API key ID |
+| `APP_STORE_CONNECT_ISSUER_ID` | App Store Connect issuer ID |
+| `APP_STORE_CONNECT_KEY_P8` | the API key file's text (`-----BEGIN PRIVATE KEY----- ...`) |
+
+If a secret is missing, the first step stops and names it.
+
 ## Roadmap ideas
 
 1. **Ask Coo**: an AI helper that knows the child's history, with strict
