@@ -92,7 +92,8 @@ class CooStore extends ChangeNotifier {
     _profile = p == null
         ? null
         : FamilyProfile.fromJson((p as Map).cast<String, Object?>());
-    _progress = ((j['progress'] as Map?) ?? {}).map(
+    // An empty {} may arrive as [] from older servers: treat anything but a map as empty.
+    _progress = (j['progress'] is Map ? j['progress'] as Map : const {}).map(
       (k, v) => MapEntry(
         k as String,
         StepProgress.fromJson((v as Map).cast<String, Object?>()),
@@ -438,8 +439,8 @@ Map<String, Object?> mergeDocs(
   }
 
   final progress = <String, Object?>{
-    ...((remote['progress'] as Map?) ?? {}).cast<String, Object?>(),
-    ...((local['progress'] as Map?) ?? {}).cast<String, Object?>(),
+    ..._asMap(remote['progress']),
+    ..._asMap(local['progress']),
   }..removeWhere((k, _) => deleted.contains(k));
 
   final tombs = deleted.toList();
@@ -457,3 +458,7 @@ Map<String, Object?> mergeDocs(
         : tombs,
   };
 }
+
+/// A JSON object, or empty when it's missing or arrived as an empty list.
+Map<String, Object?> _asMap(Object? v) =>
+    v is Map ? v.cast<String, Object?>() : const {};

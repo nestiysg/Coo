@@ -240,6 +240,45 @@ void main() {
       expect((m['progress'] as Map).containsKey('y'), isTrue);
     });
 
+    test(
+      'empty sections that arrive as [] instead of {} are still read',
+      () async {
+        final store = await newStore();
+        store.applyDoc({
+          'profile': {
+            'parentNames': [],
+            'childName': 'Pip',
+            'createdAt': today,
+            'birthDate': '2026-10-01',
+          },
+          'progress': <Object>[],
+          'records': <Object>[],
+          'feeds': <Object>[],
+        });
+        expect(
+          store.profile?.childName,
+          'Pip',
+          reason: 'the cloud copy is not ignored',
+        );
+        final m = mergeDocs(store.toDoc(), {
+          'profile': {},
+          'progress': <Object>[],
+        });
+        expect(m['progress'], isA<Map>());
+        store.applyDoc({
+          'profile': {
+            'parentNames': [],
+            'childName': 'Pip',
+            'createdAt': today,
+          },
+          'progress': {
+            'x': {'tasks': <Object>[], 'done': true},
+          },
+        });
+        expect(store.progressFor('x').done, isTrue);
+      },
+    );
+
     test('a store survives a round trip through its document', () async {
       final a = await newStore();
       a.loadDemo(born: true);

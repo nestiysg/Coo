@@ -242,7 +242,7 @@ class StepProgress {
   };
 
   factory StepProgress.fromJson(Map<String, Object?> j) => StepProgress(
-    tasks: (j['tasks'] as Map? ?? {}).map(
+    tasks: (j['tasks'] is Map ? j['tasks'] as Map : const {}).map(
       (k, v) => MapEntry(k as String, v as bool),
     ),
     done: j['done'] as bool? ?? false,
