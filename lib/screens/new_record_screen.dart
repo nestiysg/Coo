@@ -108,19 +108,19 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
       appBar: AppBar(
         backgroundColor: CooColors.white,
         surfaceTintColor: Colors.transparent,
-        title: const Text('New record', style: CooText.heading),
+        title: Text('New record', style: CooText.heading),
         centerTitle: true,
         leading: IconButton(
           tooltip: 'Close',
           icon: const Icon(Icons.close_rounded),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        shape: const Border(bottom: BorderSide(color: CooColors.line)),
+        shape: Border(bottom: BorderSide(color: CooColors.line)),
       ),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          const Text('Type', style: CooText.smallBold),
+          Text('Type', style: CooText.smallBold),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -208,7 +208,7 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
         ],
       ),
       bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(top: BorderSide(color: CooColors.line)),
         ),
         child: SafeArea(

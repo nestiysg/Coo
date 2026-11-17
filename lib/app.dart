@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -10,17 +11,63 @@ import 'screens/journey_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/vault_screen.dart';
 import 'services/auth_service.dart';
+import 'services/theme_controller.dart';
 import 'theme.dart';
 
-class CooApp extends StatelessWidget {
+class CooApp extends StatefulWidget {
   const CooApp({super.key});
 
   @override
+  State<CooApp> createState() => _CooAppState();
+}
+
+class _CooAppState extends State<CooApp> {
+  ThemeController? _theme;
+  CooPalette? _shown;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final t = context.read<ThemeController>();
+    if (!identical(t, _theme)) {
+      _theme?.removeListener(_onTheme);
+      _theme = t..addListener(_onTheme);
+      _shown = CooTheme.palette;
+    }
+  }
+
+  @override
+  void dispose() {
+    _theme?.removeListener(_onTheme);
+    super.dispose();
+  }
+
+  /// Coo's colours are read as the screens build, so when the theme changes every screen,
+  /// including open sheets and pushed pages, is rebuilt.
+  void _onTheme() {
+    if (identical(_shown, CooTheme.palette)) return;
+    _shown = CooTheme.palette;
+    void rebuild(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(rebuild);
+    }
+
+    (context as Element).visitChildren(rebuild);
+    setState(() {});
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final p = CooTheme.palette;
+    final dark = p.brightness == Brightness.dark;
     return MaterialApp(
       title: 'Coo',
       debugShowCheckedModeBanner: false,
-      theme: buildCooTheme(),
+      theme: buildCooTheme(p),
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+        child: child!,
+      ),
       home: const RootGate(),
     );
   }
@@ -79,7 +126,7 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       body: IndexedStack(index: _index, children: tabs),
       bottomNavigationBar: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(top: BorderSide(color: CooColors.line)),
         ),
         child: NavigationBar(

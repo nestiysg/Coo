@@ -2,11 +2,13 @@ import 'package:coo/app.dart';
 import 'package:coo/data/models.dart';
 import 'package:coo/data/store.dart';
 import 'package:coo/main.dart';
+import 'package:coo/theme.dart';
 import 'package:coo/services/api_client.dart';
 import 'package:coo/services/auth_service.dart';
 import 'package:coo/services/feed_reminders.dart';
 import 'package:coo/services/reminder_controller.dart';
 import 'package:coo/services/sync_service.dart';
+import 'package:coo/services/theme_controller.dart';
 import 'package:coo/widgets/live_clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,16 +20,25 @@ const today = '2026-11-14';
 final now = DateTime(2026, 11, 14, 10, 0);
 
 class TestApp {
-  TestApp(this.store, this.auth, this.sync, this.server, this.reminders);
+  TestApp(
+    this.store,
+    this.auth,
+    this.sync,
+    this.server,
+    this.reminders,
+    this.theme,
+  );
   final CooStore store;
   final AuthService auth;
   final SyncService sync;
   final FakeNestiy server;
   final NoFeedReminders reminders;
+  final ThemeController theme;
 }
 
 Future<TestApp> pumpApp(
   WidgetTester tester, {
+  Brightness phone = Brightness.light,
   Map<String, Object> saved = const {},
   FakeNestiy? server,
 }) async {
@@ -49,6 +60,8 @@ Future<TestApp> pumpApp(
     debounce: const Duration(milliseconds: 10),
   );
   final reminders = NoFeedReminders();
+  final theme = ThemeController(prefs, platformBrightness: () => phone);
+  addTearDown(theme.dispose);
   final controller = ReminderController(store, reminders);
   addTearDown(controller.dispose);
   await tester.pumpWidget(
@@ -57,11 +70,12 @@ Future<TestApp> pumpApp(
       auth: auth,
       sync: sync,
       reminders: reminders,
+      theme: theme,
       child: const CooApp(),
     ),
   );
   await tester.pumpAndSettle();
-  return TestApp(store, auth, sync, fake, reminders);
+  return TestApp(store, auth, sync, fake, reminders, theme);
 }
 
 Future<void> tapText(WidgetTester tester, String text) async {
@@ -343,6 +357,59 @@ void main() {
       saved: {CooStore.storageKey: saved, 'coo-account-asked': true},
     );
     expect(find.text('Pip’s journey'), findsOneWidget);
+  });
+
+  testWidgets(
+    'dark theme: follows a dark phone, every main screen draws, Family switches it',
+    (tester) async {
+      final app = await pumpApp(tester, phone: Brightness.dark);
+      expect(CooTheme.isDark, isTrue);
+      expect(find.text('Start our journey'), findsOneWidget);
+      await openSample(tester, born: true);
+      for (final tab in ['Journey', 'Baby', 'Vault', 'Calendar', 'Family']) {
+        await tapTab(tester, tab);
+        expect(tester.takeException(), isNull, reason: tab);
+      }
+      await scrollTo(tester, 'Appearance');
+      expect(
+        Theme.of(tester.element(find.text('Appearance')))
+            .scaffoldBackgroundColor,
+        CooPalette.dark.surface,
+      );
+
+      await tapText(tester, 'Light');
+      expect(app.theme.mode, CooThemeMode.light);
+      expect(CooTheme.isDark, isFalse);
+      expect(
+        Theme.of(tester.element(find.text('Appearance')))
+            .scaffoldBackgroundColor,
+        CooPalette.light.surface,
+      );
+
+      await tapText(tester, 'Auto');
+      expect(CooTheme.isDark, isTrue, reason: 'the phone is in dark mode');
+    },
+  );
+
+  testWidgets('auto: changes when the phone switches while Coo is open', (
+    tester,
+  ) async {
+    var phone = Brightness.light;
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final theme = ThemeController(prefs, platformBrightness: () => phone);
+    addTearDown(theme.dispose);
+    expect(CooTheme.isDark, isFalse);
+    phone = Brightness.dark;
+    theme.didChangePlatformBrightness();
+    expect(CooTheme.isDark, isTrue);
+    theme.setMode(CooThemeMode.light);
+    expect(CooTheme.isDark, isFalse);
+    expect(
+      prefs.getString('coo-theme'),
+      'light',
+      reason: 'the choice is remembered',
+    );
   });
 
   testWidgets(

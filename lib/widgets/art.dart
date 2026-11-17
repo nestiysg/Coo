@@ -4,7 +4,8 @@ import '../data/models.dart';
 import '../theme.dart';
 import 'characters.dart';
 
-const Map<StageId, Color> stageTint = {
+/// Soft background behind each stage's art (follows the light / dark theme).
+Map<StageId, Color> get stageTint => {
   StageId.planning: CooColors.cream,
   StageId.pregnancy: CooColors.peachSoft,
   StageId.baby: CooColors.sunSoft,
@@ -59,11 +60,14 @@ class StageScene extends StatelessWidget {
 }
 
 class CategoryMeta {
-  const CategoryMeta(this.id, this.label, this.hint, this.tint, this.art);
+  const CategoryMeta(this.id, this.label, this.hint, this._tint, this.art);
   final RecordCategory id;
   final String label;
   final String hint;
-  final Color tint;
+  final Color Function() _tint;
+
+  /// Follows the light / dark theme.
+  Color get tint => _tint();
   final Widget Function(double size) art;
 }
 
@@ -72,35 +76,35 @@ final List<CategoryMeta> categories = [
     RecordCategory.health,
     'Health & scans',
     'Check-ups, scans, test results',
-    CooColors.peachSoft,
+    () => CooColors.peachSoft,
     (s) => CooBird(size: s, acc: const {Accessory.bow, Accessory.steth}),
   ),
   CategoryMeta(
     RecordCategory.vaccines,
     'Vaccines',
     'Every dose, with date',
-    CooColors.tealSoft,
+    () => CooColors.tealSoft,
     (s) => BoBird(size: s),
   ),
   CategoryMeta(
     RecordCategory.growth,
     'Growth',
     'Weight, height, head size',
-    CooColors.sunSoft,
+    () => CooColors.sunSoft,
     (s) => PipBird(size: s),
   ),
   CategoryMeta(
     RecordCategory.milestones,
     'Milestones',
     'Firsts worth remembering',
-    CooColors.cream,
+    () => CooColors.cream,
     (s) => Egg(size: s, cracked: true, peek: true),
   ),
   CategoryMeta(
     RecordCategory.documents,
     'Documents',
     'Certificates, IDs, school forms',
-    CooColors.lilacSoft,
+    () => CooColors.lilacSoft,
     (s) => PipBird(size: s, acc: const {Accessory.bag}),
   ),
 ];

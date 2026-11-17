@@ -39,7 +39,7 @@ class CalendarScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
         children: [
-          const Text('Calendar', style: CooText.display),
+          Text('Calendar', style: CooText.display),
           Text(
             'The next 12 months for ${store.profile!.childName}',
             style: CooText.small.copyWith(color: CooColors.muted),
@@ -93,7 +93,7 @@ class _CalendarRow extends StatelessWidget {
       onTap: () => openStep(context, r.step.id),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: CooColors.line)),
         ),
         child: Row(
@@ -112,7 +112,7 @@ class _CalendarRow extends StatelessWidget {
                     shortMonth(date),
                     style: CooText.caption.copyWith(
                       color: scheduled != null
-                          ? CooColors.white
+                          ? CooColors.onBrand
                           : CooColors.muted,
                     ),
                   ),
@@ -121,7 +121,7 @@ class _CalendarRow extends StatelessWidget {
                     style: CooText.heading.copyWith(
                       fontWeight: FontWeight.w800,
                       color: scheduled != null
-                          ? CooColors.white
+                          ? CooColors.onBrand
                           : CooColors.ink,
                     ),
                   ),
@@ -141,10 +141,7 @@ class _CalendarRow extends StatelessWidget {
             if (r.step.priority == Priority.must)
               Semantics(
                 label: 'Must-do',
-                child: const Text(
-                  '★',
-                  style: TextStyle(color: CooColors.muted),
-                ),
+                child: Text('★', style: TextStyle(color: CooColors.muted)),
               ),
           ],
         ),

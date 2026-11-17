@@ -103,7 +103,7 @@ class StepScreen extends StatelessWidget {
                       width: 52,
                       height: 52,
                       alignment: Alignment.center,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: CooColors.peachSoft,
                         shape: BoxShape.circle,
                       ),
@@ -159,7 +159,7 @@ class StepScreen extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.info_outline_rounded,
                           size: 18,
                           color: CooColors.teal,
@@ -202,7 +202,7 @@ class StepScreen extends StatelessWidget {
                       ),
                       IconButton(
                         tooltip: 'Remove “${t.label}”',
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.close_rounded,
                           size: 18,
                           color: CooColors.muted,
@@ -252,7 +252,7 @@ class StepScreen extends StatelessWidget {
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(vertical: 8),
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           border: Border(
                             bottom: BorderSide(color: CooColors.line),
                           ),
@@ -288,7 +288,7 @@ class StepScreen extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: CooColors.white,
           border: Border(top: BorderSide(color: CooColors.line)),
         ),

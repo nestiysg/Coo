@@ -10,6 +10,7 @@ import '../screens/account_screen.dart';
 import '../services/api_client.dart';
 import '../services/auth_service.dart';
 import '../services/sync_service.dart';
+import '../services/theme_controller.dart';
 import '../theme.dart';
 import '../widgets/country_picker.dart';
 import '../widgets/characters.dart';
@@ -63,7 +64,7 @@ class _FamilyScreenState extends State<FamilyScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
         children: [
-          const Text('Family', style: CooText.display),
+          Text('Family', style: CooText.display),
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.symmetric(vertical: 20),
@@ -148,6 +149,8 @@ class _FamilyScreenState extends State<FamilyScreen> {
           const _AccountCard(),
           const SizedBox(height: 12),
           const _CountryCard(),
+          const SizedBox(height: 12),
+          const _AppearanceCard(),
           const Divider(height: 48),
           const SectionTitle('Details'),
           if (_editing) ...[
@@ -206,7 +209,7 @@ class _FamilyScreenState extends State<FamilyScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('About Coo’s guidance', style: CooText.smallBold),
+                Text('About Coo’s guidance', style: CooText.smallBold),
                 const SizedBox(height: 4),
                 Text(
                   'Coo gives general information to help you stay organised. It is not medical advice. '
@@ -281,7 +284,7 @@ class _Detail extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(vertical: 12),
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       border: Border(bottom: BorderSide(color: CooColors.line)),
     ),
     child: Row(
@@ -319,7 +322,7 @@ class _AccountCard extends StatelessWidget {
                   semanticLabel: 'Nestiy',
                 ),
                 const SizedBox(width: 10),
-                const Expanded(
+                Expanded(
                   child: Text(
                     'Save to a Nestiy account',
                     style: CooText.heading,
@@ -376,7 +379,7 @@ class _AccountCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Nestiy account', style: CooText.heading),
+                    Text('Nestiy account', style: CooText.heading),
                     Text(user.email, style: CooText.small),
                   ],
                 ),
@@ -449,15 +452,12 @@ class _AccountCard extends StatelessWidget {
       builder: (c) => AlertDialog(
         backgroundColor: CooColors.white,
         surfaceTintColor: Colors.transparent,
-        title: const Text(
-          'Delete your Nestiy account?',
-          style: CooText.heading,
-        ),
+        title: Text('Delete your Nestiy account?', style: CooText.heading),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'This permanently deletes your Nestiy account and everything saved in it, in Coo and every other Nestiy app '
               'and nestiy.com. It can’t be undone. Coo stays on this phone.',
               style: CooText.body,
@@ -515,7 +515,7 @@ class _CountryCard extends StatelessWidget {
     return CooCard(
       child: Row(
         children: [
-          const Icon(Icons.public_rounded, color: CooColors.teal),
+          Icon(Icons.public_rounded, color: CooColors.teal),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -547,6 +547,55 @@ class _CountryCard extends StatelessWidget {
               }
             },
             child: Text(code == null ? 'Choose' : 'Change'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Light, dark, or match the phone's setting.
+class _AppearanceCard extends StatelessWidget {
+  const _AppearanceCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.watch<ThemeController>();
+    return CooCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                theme.isDark
+                    ? Icons.dark_mode_outlined
+                    : Icons.light_mode_outlined,
+                color: CooColors.teal,
+              ),
+              const SizedBox(width: 12),
+              Text('Appearance', style: CooText.bodyBold),
+            ],
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<CooThemeMode>(
+              segments: const [
+                ButtonSegment(value: CooThemeMode.system, label: Text('Auto')),
+                ButtonSegment(value: CooThemeMode.light, label: Text('Light')),
+                ButtonSegment(value: CooThemeMode.dark, label: Text('Dark')),
+              ],
+              selected: {theme.mode},
+              showSelectedIcon: false,
+              onSelectionChanged: (v) => theme.setMode(v.first),
+              style: SegmentedButton.styleFrom(
+                selectedBackgroundColor: CooColors.ink,
+                selectedForegroundColor: CooColors.white,
+                foregroundColor: CooColors.ink,
+                textStyle: CooText.smallBold,
+              ),
+            ),
           ),
         ],
       ),

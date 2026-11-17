@@ -216,10 +216,10 @@ class _SearchPill extends StatelessWidget {
     decoration: BoxDecoration(
       color: CooColors.white,
       borderRadius: BorderRadius.circular(99),
-      border: Border.all(color: const Color(0xFFEEEEEE)),
-      boxShadow: const [
+      border: Border.all(color: CooColors.line),
+      boxShadow: [
         BoxShadow(
-          color: Color(0x1F000000),
+          color: CooColors.shadow,
           blurRadius: 12,
           offset: Offset(0, 3),
         ),
@@ -227,7 +227,7 @@ class _SearchPill extends StatelessWidget {
     ),
     child: Row(
       children: [
-        const Icon(Icons.route_rounded, color: CooColors.brand),
+        Icon(Icons.route_rounded, color: CooColors.brand),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -281,7 +281,7 @@ class _StageBarDelegate extends SliverPersistentHeaderDelegate {
     bool overlapsContent,
   ) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: CooColors.white,
         border: Border(bottom: BorderSide(color: CooColors.line)),
       ),
@@ -330,7 +330,7 @@ class _StageBarDelegate extends SliverPersistentHeaderDelegate {
                         ],
                       ),
                       if (s.id == now)
-                        const Positioned(
+                        Positioned(
                           top: 0,
                           right: -4,
                           child: DecoratedBox(
@@ -482,7 +482,7 @@ class _AddOwnStep extends StatelessWidget {
     style: OutlinedButton.styleFrom(
       foregroundColor: CooColors.ink,
       minimumSize: const Size(double.infinity, 50),
-      side: const BorderSide(color: CooColors.line, width: 1.5),
+      side: BorderSide(color: CooColors.line, width: 1.5),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(CooRadius.md),
       ),

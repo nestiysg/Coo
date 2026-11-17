@@ -40,9 +40,9 @@ class CooButton extends StatelessWidget {
         onPressed: onPressed,
         style: FilledButton.styleFrom(
           backgroundColor: CooColors.brand,
-          foregroundColor: CooColors.white,
+          foregroundColor: CooColors.onBrand,
           disabledBackgroundColor: CooColors.brand.withValues(alpha: 0.35),
-          disabledForegroundColor: CooColors.white,
+          disabledForegroundColor: CooColors.onBrand,
           minimumSize: size,
           shape: shape,
           padding: const EdgeInsets.symmetric(horizontal: 22),
@@ -55,7 +55,7 @@ class CooButton extends StatelessWidget {
           foregroundColor: CooColors.ink,
           minimumSize: size,
           shape: shape,
-          side: const BorderSide(color: CooColors.ink),
+          side: BorderSide(color: CooColors.ink),
           padding: const EdgeInsets.symmetric(horizontal: 22),
         ),
         child: text,
@@ -94,7 +94,7 @@ class CooChip extends StatelessWidget {
         color: selected ? CooColors.ink : CooColors.white,
         shape: StadiumBorder(
           side: BorderSide(
-            color: selected ? CooColors.ink : const Color(0xFFDDDDDD),
+            color: selected ? CooColors.ink : CooColors.chipBorder,
           ),
         ),
         child: InkWell(
@@ -133,7 +133,7 @@ class RoundIconButton extends StatelessWidget {
       color: CooColors.white,
       shape: const CircleBorder(),
       elevation: 2,
-      shadowColor: Colors.black38,
+      shadowColor: CooColors.shadow,
       child: IconButton(
         tooltip: tooltip,
         icon: Icon(icon, size: 18, color: CooColors.ink),
@@ -146,13 +146,9 @@ class RoundIconButton extends StatelessWidget {
 }
 
 class CheckCircle extends StatelessWidget {
-  const CheckCircle({
-    super.key,
-    required this.checked,
-    this.ring = const Color(0xFFCFCFCF),
-  });
+  const CheckCircle({super.key, required this.checked, this.ring});
   final bool checked;
-  final Color ring;
+  final Color? ring;
 
   @override
   Widget build(BuildContext context) {
@@ -163,10 +159,13 @@ class CheckCircle extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: checked ? CooColors.teal : null,
-        border: Border.all(color: checked ? CooColors.teal : ring, width: 2),
+        border: Border.all(
+          color: checked ? CooColors.teal : (ring ?? CooColors.checkRing),
+          width: 2,
+        ),
       ),
       child: checked
-          ? const Icon(Icons.check_rounded, size: 16, color: CooColors.white)
+          ? const Icon(Icons.check_rounded, size: 16, color: CooColors.onBrand)
           : null,
     );
   }
@@ -324,9 +323,9 @@ class StatusBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: CooColors.white,
         borderRadius: BorderRadius.circular(99),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
-            color: Color(0x1F000000),
+            color: CooColors.shadow,
             blurRadius: 6,
             offset: Offset(0, 2),
           ),
@@ -437,7 +436,7 @@ class DateField extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(CooRadius.sm),
-              border: Border.all(color: const Color(0xFFB0B0B0)),
+              border: Border.all(color: CooColors.fieldBorder),
             ),
             child: Row(
               children: [
@@ -447,13 +446,11 @@ class DateField extends StatelessWidget {
                     style: CooText.body.copyWith(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
-                      color: value == null
-                          ? const Color(0xFFA0A0A0)
-                          : CooColors.ink,
+                      color: value == null ? CooColors.hint : CooColors.ink,
                     ),
                   ),
                 ),
-                const Icon(
+                Icon(
                   Icons.calendar_today_rounded,
                   size: 20,
                   color: CooColors.brand,

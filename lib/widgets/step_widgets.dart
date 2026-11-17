@@ -61,7 +61,7 @@ class HeroStepCard extends StatelessWidget {
                 ),
               ),
               if (step.priority == Priority.must)
-                const Text('★ Must-do', style: CooText.smallBold),
+                Text('★ Must-do', style: CooText.smallBold),
             ],
           ),
           Text(
@@ -175,7 +175,7 @@ class StepRow extends StatelessWidget {
     final ring = switch (r.status) {
       StepStatus.overdue => CooColors.brand,
       StepStatus.due => CooColors.sun,
-      _ => const Color(0xFFCFCFCF),
+      _ => CooColors.checkRing,
     };
     return InkWell(
       onTap: () => openStep(context, r.step.id),
@@ -208,7 +208,7 @@ class StepRow extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: Color(0xFF999999)),
+            Icon(Icons.chevron_right_rounded, color: CooColors.muted),
           ],
         ),
       ),

@@ -54,7 +54,7 @@ class _BabyScreenState extends State<BabyScreen> {
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            const Text('Baby', style: CooText.display),
+            Text('Baby', style: CooText.display),
             EmptyState(
               art: const PipBird(size: 120, sleep: true, tuft: false),
               title: 'Feeding and growth start when ${p.childName} arrives',
@@ -83,7 +83,7 @@ class _BabyScreenState extends State<BabyScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
         children: [
-          const Text('Baby', style: CooText.display),
+          Text('Baby', style: CooText.display),
           Text(
             '${p.childName} · ${formatAge(p.birthDate!, store.today)} old',
             style: CooText.small.copyWith(color: CooColors.muted),
@@ -308,11 +308,11 @@ class _BigButton extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, color: highlighted ? CooColors.white : color),
+              Icon(icon, color: highlighted ? CooColors.onBrand : color),
               Text(
                 label,
                 style: CooText.bodyBold.copyWith(
-                  color: highlighted ? CooColors.white : color,
+                  color: highlighted ? CooColors.onBrand : color,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -346,19 +346,19 @@ class _ActiveFeedCard extends StatelessWidget {
         children: [
           Text(
             'Feeding now · ${sideLabel(feed.side)}',
-            style: CooText.bodyBold.copyWith(color: CooColors.white),
+            style: CooText.bodyBold.copyWith(color: CooColors.onBrand),
           ),
           Text(
             clock,
             style: CooText.display.copyWith(
-              color: CooColors.white,
+              color: CooColors.onBrand,
               fontSize: 52,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
           Text(
             'Started ${formatClock(feed.startedAt)}',
-            style: CooText.small.copyWith(color: CooColors.white),
+            style: CooText.small.copyWith(color: CooColors.onBrand),
           ),
           const SizedBox(height: 14),
           Row(
@@ -368,8 +368,8 @@ class _ActiveFeedCard extends StatelessWidget {
                   child: OutlinedButton(
                     onPressed: store.switchActiveSide,
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: CooColors.white,
-                      side: const BorderSide(color: CooColors.white),
+                      foregroundColor: CooColors.onBrand,
+                      side: const BorderSide(color: CooColors.onBrand),
                       minimumSize: const Size(0, 50),
                     ),
                     child: const Text('Switch side'),
@@ -388,7 +388,7 @@ class _ActiveFeedCard extends StatelessWidget {
                     }
                   },
                   style: FilledButton.styleFrom(
-                    backgroundColor: CooColors.white,
+                    backgroundColor: CooColors.onBrand,
                     foregroundColor: CooColors.brandDark,
                     minimumSize: const Size(0, 50),
                   ),
@@ -403,7 +403,7 @@ class _ActiveFeedCard extends StatelessWidget {
           Center(
             child: TextButton(
               onPressed: store.cancelActiveFeed,
-              style: TextButton.styleFrom(foregroundColor: CooColors.white),
+              style: TextButton.styleFrom(foregroundColor: CooColors.onBrand),
               child: const Text('Cancel this feed'),
             ),
           ),
@@ -478,7 +478,7 @@ class _IntervalCard extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               value: s.reminders,
               activeThumbColor: CooColors.brand,
-              title: const Text('Feeding reminders', style: CooText.bodyBold),
+              title: Text('Feeding reminders', style: CooText.bodyBold),
               subtitle: Text(
                 '${s.remindBeforeMinutes} min before, when it’s due, and if it’s 30 min late',
                 style: CooText.small.copyWith(color: CooColors.muted),
@@ -580,7 +580,7 @@ class _TodayCard extends StatelessWidget {
                   IconButton(
                     tooltip: 'Delete this feed',
                     visualDensity: VisualDensity.compact,
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.close_rounded,
                       size: 18,
                       color: CooColors.muted,
@@ -974,7 +974,7 @@ class _FeedSheetState extends State<_FeedSheet> {
               const SizedBox(height: 14),
             ],
             if (_type == FeedType.breast) ...[
-              const Text('Side', style: CooText.smallBold),
+              Text('Side', style: CooText.smallBold),
               const SizedBox(height: 6),
               _Chips<BreastSide>(
                 values: BreastSide.values,
@@ -983,7 +983,7 @@ class _FeedSheetState extends State<_FeedSheet> {
                 onSelect: (s) => setState(() => _side = s),
               ),
               const SizedBox(height: 14),
-              const Text('How long', style: CooText.smallBold),
+              Text('How long', style: CooText.smallBold),
               const SizedBox(height: 6),
               _Chips<int>(
                 values: const [5, 10, 15, 20, 30, 40],
@@ -992,7 +992,7 @@ class _FeedSheetState extends State<_FeedSheet> {
                 onSelect: (m) => setState(() => _minutes = m),
               ),
             ] else ...[
-              const Text('Amount', style: CooText.smallBold),
+              Text('Amount', style: CooText.smallBold),
               const SizedBox(height: 6),
               _Chips<int>(
                 values: const [30, 60, 90, 120, 150, 180, 210],
@@ -1012,7 +1012,7 @@ class _FeedSheetState extends State<_FeedSheet> {
             const SizedBox(height: 14),
             Row(
               children: [
-                const Text('Started', style: CooText.smallBold),
+                Text('Started', style: CooText.smallBold),
                 const SizedBox(width: 10),
                 ActionChip(
                   avatar: const Icon(Icons.schedule_rounded, size: 18),
@@ -1170,7 +1170,7 @@ class _GrowthSheetState extends State<_GrowthSheet> {
                 ),
               ),
             ),
-            const Text('Weight & height', style: CooText.title),
+            Text('Weight & height', style: CooText.title),
             const SizedBox(height: 14),
             Row(
               children: [

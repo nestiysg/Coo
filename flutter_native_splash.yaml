@@ -4,12 +4,16 @@
 flutter_native_splash:
   color: "#FFFFFF"
   image: assets/brand/nestiy_logo.png
+  # Dark mode: Coo's dark background; the official logo keeps its own white tile.
+  color_dark: "#1B1816"
 
   android_12:
     # Android 12+ shows the icon inside a circle; the logo already has room around it.
     image: assets/brand/nestiy_logo.png
     color: "#FFFFFF"
     icon_background_color: "#FFFFFF"
+    color_dark: "#1B1816"
+    icon_background_color_dark: "#1B1816"
 
   android: true
   ios: true

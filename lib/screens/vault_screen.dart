@@ -24,7 +24,7 @@ class VaultScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 110),
           children: [
-            const Text('Vault', style: CooText.display),
+            Text('Vault', style: CooText.display),
             Text(
               'Every record for ${store.profile!.childName}, in one safe place.',
               style: CooText.small.copyWith(color: CooColors.muted),
@@ -38,7 +38,7 @@ class VaultScreen extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.verified_user_outlined,
                     color: CooColors.teal,
                     size: 20,
@@ -49,7 +49,7 @@ class VaultScreen extends StatelessWidget {
                       TextSpan(
                         style: CooText.small,
                         children: [
-                          const TextSpan(
+                          TextSpan(
                             text: 'Private to this device. ',
                             style: CooText.smallBold,
                           ),
@@ -91,7 +91,7 @@ class VaultScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         tooltip: 'Add a record',
         backgroundColor: CooColors.brand,
-        foregroundColor: CooColors.white,
+        foregroundColor: CooColors.onBrand,
         shape: const CircleBorder(),
         onPressed: () => openNewRecord(context),
         child: const Icon(Icons.add_rounded, size: 28),
@@ -228,7 +228,7 @@ class VaultCategoryScreen extends StatelessWidget {
                       ),
                       IconButton(
                         tooltip: 'Delete ${r.title}',
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.delete_outline_rounded,
                           color: CooColors.muted,
                           size: 20,

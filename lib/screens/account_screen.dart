@@ -103,7 +103,7 @@ class _AccountScreenState extends State<AccountScreen> {
           : AppBar(
               backgroundColor: CooColors.white,
               surfaceTintColor: Colors.transparent,
-              title: const Text('Nestiy account', style: CooText.heading),
+              title: Text('Nestiy account', style: CooText.heading),
             ),
       body: SafeArea(
         child: ListView(
@@ -136,8 +136,9 @@ class _AccountScreenState extends State<AccountScreen> {
                 _SocialButton(
                   label: 'Continue with Apple',
                   icon: Icons.apple,
-                  background: Colors.black,
-                  foreground: Colors.white,
+                  // Apple's guidelines: a black button in light mode, a white one in dark mode.
+                  background: CooTheme.isDark ? Colors.white : Colors.black,
+                  foreground: CooTheme.isDark ? Colors.black : Colors.white,
                   onPressed: _busy
                       ? null
                       : () =>
@@ -318,7 +319,7 @@ class _PasswordFieldState extends State<_PasswordField> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const Text('Password', style: CooText.smallBold),
+      Text('Password', style: CooText.smallBold),
       const SizedBox(height: 6),
       TextField(
         controller: widget.controller,
@@ -376,7 +377,7 @@ class _SocialButton extends StatelessWidget {
       minimumSize: const Size(double.infinity, 52),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(CooRadius.sm),
-        side: border ? const BorderSide(color: CooColors.ink) : BorderSide.none,
+        side: border ? BorderSide(color: CooColors.ink) : BorderSide.none,
       ),
     ),
   );

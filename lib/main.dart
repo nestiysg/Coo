@@ -12,6 +12,7 @@ import 'services/auth_service.dart';
 import 'services/feed_reminders.dart';
 import 'services/reminder_controller.dart';
 import 'services/sync_service.dart';
+import 'services/theme_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,6 +22,7 @@ Future<void> main() async {
   final auth = AuthService(api);
   final sync = SyncService(store: store, auth: auth, api: api, prefs: prefs);
   final reminders = kIsWeb ? NoFeedReminders() : LocalFeedReminders();
+  final theme = ThemeController(prefs);
   ReminderController(store, reminders);
 
   runApp(
@@ -29,6 +31,7 @@ Future<void> main() async {
       auth: auth,
       sync: sync,
       reminders: reminders,
+      theme: theme,
       child: const CooApp(),
     ),
   );
@@ -45,6 +48,7 @@ class CooProviders extends StatelessWidget {
     required this.auth,
     required this.sync,
     required this.reminders,
+    required this.theme,
     required this.child,
   });
 
@@ -52,6 +56,7 @@ class CooProviders extends StatelessWidget {
   final AuthService auth;
   final SyncService sync;
   final FeedReminders reminders;
+  final ThemeController theme;
   final Widget child;
 
   @override
@@ -61,6 +66,7 @@ class CooProviders extends StatelessWidget {
       ChangeNotifierProvider<AuthService>.value(value: auth),
       ChangeNotifierProvider<SyncService>.value(value: sync),
       Provider<FeedReminders>.value(value: reminders),
+      ChangeNotifierProvider<ThemeController>.value(value: theme),
     ],
     child: child,
   );

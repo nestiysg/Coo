@@ -59,7 +59,7 @@ class CountryField extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(CooRadius.sm),
-              border: Border.all(color: const Color(0xFFB0B0B0)),
+              border: Border.all(color: CooColors.fieldBorder),
             ),
             child: Row(
               children: [
@@ -69,13 +69,11 @@ class CountryField extends StatelessWidget {
                     style: CooText.body.copyWith(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
-                      color: value == null
-                          ? const Color(0xFFA0A0A0)
-                          : CooColors.ink,
+                      color: value == null ? CooColors.hint : CooColors.ink,
                     ),
                   ),
                 ),
-                const Icon(Icons.expand_more_rounded, color: CooColors.muted),
+                Icon(Icons.expand_more_rounded, color: CooColors.muted),
               ],
             ),
           ),
@@ -157,7 +155,7 @@ class _CountrySheetState extends State<_CountrySheet> {
   Widget _tile(MapEntry<String, String> e) => ListTile(
     title: Text(e.value, style: CooText.body),
     trailing: e.key == widget.current
-        ? const Icon(Icons.check_rounded, color: CooColors.teal)
+        ? Icon(Icons.check_rounded, color: CooColors.teal)
         : null,
     onTap: () => Navigator.of(context).pop(e.key),
   );

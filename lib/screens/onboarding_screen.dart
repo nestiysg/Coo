@@ -116,7 +116,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
             Container(
               padding: const EdgeInsets.all(20),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(top: BorderSide(color: CooColors.line)),
               ),
               child: CooButton(
@@ -144,17 +144,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Explore a sample family', style: CooText.title),
+              Text('Explore a sample family', style: CooText.title),
               const SizedBox(height: 12),
               ListTile(
                 leading: const Egg(size: 44, cracked: true),
-                title: const Text('Expecting', style: CooText.bodyBold),
+                title: Text('Expecting', style: CooText.bodyBold),
                 subtitle: const Text('24 weeks pregnant'),
                 onTap: () => Navigator.pop(c, false),
               ),
               ListTile(
                 leading: const PipBird(size: 44),
-                title: const Text('With a newborn', style: CooText.bodyBold),
+                title: Text('With a newborn', style: CooText.bodyBold),
                 subtitle: const Text('6 weeks old, with feeds and growth'),
                 onTap: () => Navigator.pop(c, true),
               ),
@@ -220,7 +220,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(
                 children: [
-                  const Text(
+                  Text(
                     'From first dream\nto first day of school.',
                     style: CooText.display,
                     textAlign: TextAlign.center,
@@ -443,7 +443,7 @@ class _Guide extends StatelessWidget {
       Expanded(
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: CooColors.soft,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(18),
@@ -482,7 +482,7 @@ class _Option extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(CooRadius.md),
         side: BorderSide(
-          color: selected ? CooColors.ink : const Color(0xFFDDDDDD),
+          color: selected ? CooColors.ink : CooColors.chipBorder,
           width: selected ? 2 : 1,
         ),
       ),
