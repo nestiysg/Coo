@@ -1,0 +1,16 @@
+# dart run flutter_native_splash:create
+# Coo opens on the official Nestiy logo (brand rule: splash screens keep the official logo)
+# on white, like My Wallet (the logo file has a white backing).
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/brand/nestiy_logo.png
+
+  android_12:
+    # Android 12+ shows the icon inside a circle; the logo already has room around it.
+    image: assets/brand/nestiy_logo.png
+    color: "#FFFFFF"
+    icon_background_color: "#FFFFFF"
+
+  android: true
+  ios: true
+  web: false

@@ -22,47 +22,65 @@ class CooButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(CooRadius.sm));
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(CooRadius.sm),
+    );
     // No colour here: the button's foreground colour decides it (white on coral, ink on outline).
-    final text = Text(label, style: const TextStyle(fontFamily: cooFont, fontSize: 16, fontWeight: FontWeight.w700));
+    final text = Text(
+      label,
+      style: const TextStyle(
+        fontFamily: cooFont,
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+      ),
+    );
     final size = Size(expand ? double.infinity : 0, 52);
     final button = switch (kind) {
       ButtonKind.primary => FilledButton(
-          onPressed: onPressed,
-          style: FilledButton.styleFrom(
-            backgroundColor: CooColors.brand,
-            foregroundColor: CooColors.white,
-            disabledBackgroundColor: CooColors.brand.withValues(alpha: 0.35),
-            disabledForegroundColor: CooColors.white,
-            minimumSize: size,
-            shape: shape,
-            padding: const EdgeInsets.symmetric(horizontal: 22),
-          ),
-          child: text,
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: CooColors.brand,
+          foregroundColor: CooColors.white,
+          disabledBackgroundColor: CooColors.brand.withValues(alpha: 0.35),
+          disabledForegroundColor: CooColors.white,
+          minimumSize: size,
+          shape: shape,
+          padding: const EdgeInsets.symmetric(horizontal: 22),
         ),
+        child: text,
+      ),
       ButtonKind.secondary => OutlinedButton(
-          onPressed: onPressed,
-          style: OutlinedButton.styleFrom(
-            foregroundColor: CooColors.ink,
-            minimumSize: size,
-            shape: shape,
-            side: const BorderSide(color: CooColors.ink),
-            padding: const EdgeInsets.symmetric(horizontal: 22),
-          ),
-          child: text,
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: CooColors.ink,
+          minimumSize: size,
+          shape: shape,
+          side: const BorderSide(color: CooColors.ink),
+          padding: const EdgeInsets.symmetric(horizontal: 22),
         ),
+        child: text,
+      ),
       ButtonKind.ghost => TextButton(
-          onPressed: onPressed,
-          style: TextButton.styleFrom(foregroundColor: CooColors.ink, minimumSize: size, shape: shape),
-          child: text,
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          foregroundColor: CooColors.ink,
+          minimumSize: size,
+          shape: shape,
         ),
+        child: text,
+      ),
     };
     return button;
   }
 }
 
 class CooChip extends StatelessWidget {
-  const CooChip({super.key, required this.label, required this.selected, required this.onTap});
+  const CooChip({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -74,13 +92,22 @@ class CooChip extends StatelessWidget {
       selected: selected,
       child: Material(
         color: selected ? CooColors.ink : CooColors.white,
-        shape: StadiumBorder(side: BorderSide(color: selected ? CooColors.ink : const Color(0xFFDDDDDD))),
+        shape: StadiumBorder(
+          side: BorderSide(
+            color: selected ? CooColors.ink : const Color(0xFFDDDDDD),
+          ),
+        ),
         child: InkWell(
           customBorder: const StadiumBorder(),
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            child: Text(label, style: CooText.smallBold.copyWith(color: selected ? CooColors.white : CooColors.ink)),
+            child: Text(
+              label,
+              style: CooText.smallBold.copyWith(
+                color: selected ? CooColors.white : CooColors.ink,
+              ),
+            ),
           ),
         ),
       ),
@@ -90,7 +117,12 @@ class CooChip extends StatelessWidget {
 
 /// A round white button with a shadow, used over hero images and in headers.
 class RoundIconButton extends StatelessWidget {
-  const RoundIconButton({super.key, required this.icon, required this.tooltip, required this.onPressed});
+  const RoundIconButton({
+    super.key,
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+  });
   final IconData icon;
   final String tooltip;
   final VoidCallback onPressed;
@@ -114,7 +146,11 @@ class RoundIconButton extends StatelessWidget {
 }
 
 class CheckCircle extends StatelessWidget {
-  const CheckCircle({super.key, required this.checked, this.ring = const Color(0xFFCFCFCF)});
+  const CheckCircle({
+    super.key,
+    required this.checked,
+    this.ring = const Color(0xFFCFCFCF),
+  });
   final bool checked;
   final Color ring;
 
@@ -129,13 +165,21 @@ class CheckCircle extends StatelessWidget {
         color: checked ? CooColors.teal : null,
         border: Border.all(color: checked ? CooColors.teal : ring, width: 2),
       ),
-      child: checked ? const Icon(Icons.check_rounded, size: 16, color: CooColors.white) : null,
+      child: checked
+          ? const Icon(Icons.check_rounded, size: 16, color: CooColors.white)
+          : null,
     );
   }
 }
 
 class CheckRow extends StatelessWidget {
-  const CheckRow({super.key, required this.label, required this.checked, required this.onTap, this.sub});
+  const CheckRow({
+    super.key,
+    required this.label,
+    required this.checked,
+    required this.onTap,
+    this.sub,
+  });
   final String label;
   final String? sub;
   final bool checked;
@@ -151,16 +195,30 @@ class CheckRow extends StatelessWidget {
           borderRadius: BorderRadius.circular(CooRadius.sm),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 9),
-            child: Row(children: [
-              CheckCircle(checked: checked),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(label, style: CooText.bodyBold.copyWith(color: checked ? CooColors.muted : CooColors.ink)),
-                  if (sub != null) Text(sub!, style: CooText.small.copyWith(color: CooColors.muted)),
-                ]),
-              ),
-            ]),
+            child: Row(
+              children: [
+                CheckCircle(checked: checked),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        label,
+                        style: CooText.bodyBold.copyWith(
+                          color: checked ? CooColors.muted : CooColors.ink,
+                        ),
+                      ),
+                      if (sub != null)
+                        Text(
+                          sub!,
+                          style: CooText.small.copyWith(color: CooColors.muted),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -169,49 +227,65 @@ class CheckRow extends StatelessWidget {
 }
 
 class CooCard extends StatelessWidget {
-  const CooCard({super.key, required this.child, this.padding = const EdgeInsets.all(16)});
+  const CooCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+  });
   final Widget child;
   final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: padding,
-        decoration: BoxDecoration(
-          color: CooColors.white,
-          borderRadius: BorderRadius.circular(CooRadius.md),
-          border: Border.all(color: CooColors.line),
-        ),
-        child: child,
-      );
+    padding: padding,
+    decoration: BoxDecoration(
+      color: CooColors.white,
+      borderRadius: BorderRadius.circular(CooRadius.md),
+      border: Border.all(color: CooColors.line),
+    ),
+    child: child,
+  );
 }
 
 class SectionTitle extends StatelessWidget {
   const SectionTitle(this.title, {super.key});
   final String title;
   @override
-  Widget build(BuildContext context) => Semantics(header: true, child: Text(title, style: CooText.heading));
+  Widget build(BuildContext context) =>
+      Semantics(header: true, child: Text(title, style: CooText.heading));
 }
 
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.art, required this.title, required this.body});
+  const EmptyState({
+    super.key,
+    required this.art,
+    required this.title,
+    required this.body,
+  });
   final Widget art;
   final String title;
   final String body;
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 32),
-        child: Column(children: [
-          art,
-          const SizedBox(height: 8),
-          Text(title, style: CooText.heading, textAlign: TextAlign.center),
-          const SizedBox(height: 4),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 280),
-            child: Text(body, style: CooText.small.copyWith(color: CooColors.muted), textAlign: TextAlign.center),
+    padding: const EdgeInsets.symmetric(vertical: 32),
+    child: Column(
+      children: [
+        art,
+        const SizedBox(height: 8),
+        Text(title, style: CooText.heading, textAlign: TextAlign.center),
+        const SizedBox(height: 4),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 280),
+          child: Text(
+            body,
+            style: CooText.small.copyWith(color: CooColors.muted),
+            textAlign: TextAlign.center,
           ),
-        ]),
-      );
+        ),
+      ],
+    ),
+  );
 }
 
 /// The little white pill on cards: "Due by 10 Dec", "Overdue", "✓ Done"…
@@ -225,10 +299,23 @@ class StatusBadge extends StatelessWidget {
     final r = resolved;
     final (String text, Color fg) = switch (r.status) {
       StepStatus.done => ('✓ Done', CooColors.teal),
-      StepStatus.overdue => (r.end != null ? 'Overdue · was due ${formatShort(r.end!, today)}' : 'Overdue', CooColors.brandDark),
+      StepStatus.overdue => (
+        r.end != null
+            ? 'Overdue · was due ${formatShort(r.end!, today)}'
+            : 'Overdue',
+        CooColors.brandDark,
+      ),
       StepStatus.catchup => ('Before you joined · done?', CooColors.muted),
-      StepStatus.due => (r.end != null ? 'Due by ${formatShort(r.end!, today)}' : 'Due now', CooColors.ink),
-      StepStatus.upcoming => (r.start != null ? 'Opens ${relativeDays(r.start!, today)}' : 'Coming up', CooColors.muted),
+      StepStatus.due => (
+        r.end != null ? 'Due by ${formatShort(r.end!, today)}' : 'Due now',
+        CooColors.ink,
+      ),
+      StepStatus.upcoming => (
+        r.start != null
+            ? 'Opens ${relativeDays(r.start!, today)}'
+            : 'Coming up',
+        CooColors.muted,
+      ),
       StepStatus.past => ('Earlier stage', CooColors.muted),
       StepStatus.unavailable => ('Not on your timeline', CooColors.muted),
     };
@@ -237,7 +324,13 @@ class StatusBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: CooColors.white,
         borderRadius: BorderRadius.circular(99),
-        boxShadow: const [BoxShadow(color: Color(0x1F000000), blurRadius: 6, offset: Offset(0, 2))],
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x1F000000),
+            blurRadius: 6,
+            offset: Offset(0, 2),
+          ),
+        ],
       ),
       child: Text(text, style: CooText.caption.copyWith(color: fg)),
     );
@@ -268,24 +361,27 @@ class LabeledField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
 
   @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(label, style: CooText.smallBold),
-        const SizedBox(height: 6),
-        TextField(
-          controller: controller,
-          keyboardType: keyboardType,
-          maxLines: maxLines,
-          onChanged: onChanged,
-          style: CooText.body.copyWith(fontWeight: FontWeight.w500, fontSize: 16),
-          decoration: InputDecoration(
-            hintText: hint,
-            helperText: error == null ? helper : null,
-            helperStyle: CooText.small.copyWith(color: CooColors.muted),
-            errorText: error,
-            errorStyle: CooText.small.copyWith(color: CooColors.danger),
-          ),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(label, style: CooText.smallBold),
+      const SizedBox(height: 6),
+      TextField(
+        controller: controller,
+        keyboardType: keyboardType,
+        maxLines: maxLines,
+        onChanged: onChanged,
+        style: CooText.body.copyWith(fontWeight: FontWeight.w500, fontSize: 16),
+        decoration: InputDecoration(
+          hintText: hint,
+          helperText: error == null ? helper : null,
+          helperStyle: CooText.small.copyWith(color: CooColors.muted),
+          errorText: error,
+          errorStyle: CooText.small.copyWith(color: CooColors.danger),
         ),
-      ]);
+      ),
+    ],
+  );
 }
 
 /// A field that opens the native date picker. Parents never type dates.
@@ -324,47 +420,63 @@ class DateField extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(label, style: CooText.smallBold),
-        const SizedBox(height: 6),
-        Semantics(
-          button: true,
-          label: '$label, ${value == null ? 'not set' : formatLong(value!)}',
-          excludeSemantics: true,
-          child: InkWell(
-            onTap: () => _pick(context),
-            borderRadius: BorderRadius.circular(CooRadius.sm),
-            child: Container(
-              height: 52,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(CooRadius.sm),
-                border: Border.all(color: const Color(0xFFB0B0B0)),
-              ),
-              child: Row(children: [
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(label, style: CooText.smallBold),
+      const SizedBox(height: 6),
+      Semantics(
+        button: true,
+        label: '$label, ${value == null ? 'not set' : formatLong(value!)}',
+        excludeSemantics: true,
+        child: InkWell(
+          onTap: () => _pick(context),
+          borderRadius: BorderRadius.circular(CooRadius.sm),
+          child: Container(
+            height: 52,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(CooRadius.sm),
+              border: Border.all(color: const Color(0xFFB0B0B0)),
+            ),
+            child: Row(
+              children: [
                 Expanded(
                   child: Text(
                     value == null ? 'Choose a date' : formatLong(value!),
                     style: CooText.body.copyWith(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
-                      color: value == null ? const Color(0xFFA0A0A0) : CooColors.ink,
+                      color: value == null
+                          ? const Color(0xFFA0A0A0)
+                          : CooColors.ink,
                     ),
                   ),
                 ),
-                const Icon(Icons.calendar_today_rounded, size: 20, color: CooColors.brand),
-              ]),
+                const Icon(
+                  Icons.calendar_today_rounded,
+                  size: 20,
+                  color: CooColors.brand,
+                ),
+              ],
             ),
           ),
         ),
-        if (helper != null) ...[
-          const SizedBox(height: 6),
-          Text(helper!, style: CooText.small.copyWith(color: CooColors.muted)),
-        ],
-      ]);
+      ),
+      if (helper != null) ...[
+        const SizedBox(height: 6),
+        Text(helper!, style: CooText.small.copyWith(color: CooColors.muted)),
+      ],
+    ],
+  );
 }
 
-Future<bool> confirmDialog(BuildContext context, {required String title, required String body, required String yes}) async {
+Future<bool> confirmDialog(
+  BuildContext context, {
+  required String title,
+  required String body,
+  required String yes,
+}) async {
   final result = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
@@ -373,7 +485,10 @@ Future<bool> confirmDialog(BuildContext context, {required String title, require
       title: Text(title, style: CooText.heading),
       content: Text(body, style: CooText.body),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+        TextButton(
+          onPressed: () => Navigator.pop(c, false),
+          child: const Text('Cancel'),
+        ),
         TextButton(
           onPressed: () => Navigator.pop(c, true),
           style: TextButton.styleFrom(foregroundColor: CooColors.danger),

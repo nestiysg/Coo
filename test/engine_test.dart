@@ -57,23 +57,57 @@ void main() {
   });
 
   group('stages', () {
-    const base = FamilyProfile(parentNames: ['A'], childName: 'Pip', createdAt: today);
+    const base = FamilyProfile(
+      parentNames: ['A'],
+      childName: 'Pip',
+      createdAt: today,
+    );
 
     test('derives the stage from the family timeline', () {
-      expect(currentStage(base.copyWith(planningStart: today), today), StageId.planning);
-      expect(currentStage(base.copyWith(dueDate: '2027-03-01'), today), StageId.pregnancy);
-      expect(currentStage(base.copyWith(birthDate: '2026-06-01'), today), StageId.baby);
-      expect(currentStage(base.copyWith(birthDate: '2025-06-01'), today), StageId.toddler);
-      expect(currentStage(base.copyWith(birthDate: '2025-11-14'), today), StageId.toddler);
-      expect(currentStage(base.copyWith(birthDate: '2025-11-15'), today), StageId.baby);
-      expect(currentStage(base.copyWith(birthDate: '2022-06-01'), today), StageId.preschool);
-      expect(currentStage(base.copyWith(birthDate: '2021-06-01'), today), StageId.school);
+      expect(
+        currentStage(base.copyWith(planningStart: today), today),
+        StageId.planning,
+      );
+      expect(
+        currentStage(base.copyWith(dueDate: '2027-03-01'), today),
+        StageId.pregnancy,
+      );
+      expect(
+        currentStage(base.copyWith(birthDate: '2026-06-01'), today),
+        StageId.baby,
+      );
+      expect(
+        currentStage(base.copyWith(birthDate: '2025-06-01'), today),
+        StageId.toddler,
+      );
+      expect(
+        currentStage(base.copyWith(birthDate: '2025-11-14'), today),
+        StageId.toddler,
+      );
+      expect(
+        currentStage(base.copyWith(birthDate: '2025-11-15'), today),
+        StageId.baby,
+      );
+      expect(
+        currentStage(base.copyWith(birthDate: '2022-06-01'), today),
+        StageId.preschool,
+      );
+      expect(
+        currentStage(base.copyWith(birthDate: '2021-06-01'), today),
+        StageId.school,
+      );
     });
 
     test('computes pregnancy week from the due date', () {
-      final w = pregnancyWeek(base.copyWith(dueDate: addDays(today, 112)), today)!;
+      final w = pregnancyWeek(
+        base.copyWith(dueDate: addDays(today, 112)),
+        today,
+      )!;
       expect((w.weeks, w.days), (24, 0));
-      final w2 = pregnancyWeek(base.copyWith(dueDate: addDays(today, 110)), today)!;
+      final w2 = pregnancyWeek(
+        base.copyWith(dueDate: addDays(today, 110)),
+        today,
+      )!;
       expect((w2.weeks, w2.days), (24, 2));
     });
   });
@@ -101,12 +135,22 @@ void main() {
     });
 
     test('resolves statuses: due, upcoming, overdue, done', () {
-      expect(resolveStep(step('preg-glucose'), pregnant, {}, today).status, StepStatus.due);
-      expect(resolveStep(step('preg-bag'), pregnant, {}, today).status, StepStatus.upcoming);
-      expect(resolveStep(step('preg-anatomy'), pregnant, {}, today).status, StepStatus.overdue);
       expect(
-        resolveStep(step('preg-anatomy'), pregnant, {'preg-anatomy': const StepProgress(done: true)}, today)
-            .status,
+        resolveStep(step('preg-glucose'), pregnant, {}, today).status,
+        StepStatus.due,
+      );
+      expect(
+        resolveStep(step('preg-bag'), pregnant, {}, today).status,
+        StepStatus.upcoming,
+      );
+      expect(
+        resolveStep(step('preg-anatomy'), pregnant, {}, today).status,
+        StepStatus.overdue,
+      );
+      expect(
+        resolveStep(step('preg-anatomy'), pregnant, {
+          'preg-anatomy': const StepProgress(done: true),
+        }, today).status,
         StepStatus.done,
       );
     });
@@ -118,38 +162,75 @@ void main() {
         dueDate: pregnant.dueDate,
         createdAt: today,
       );
-      expect(resolveStep(step('preg-anatomy'), joinedLate, {}, today).status, StepStatus.catchup);
-      expect(thisWeek(joinedLate, {}, today).any((r) => r.status == StepStatus.catchup), isFalse);
+      expect(
+        resolveStep(step('preg-anatomy'), joinedLate, {}, today).status,
+        StepStatus.catchup,
+      );
+      expect(
+        thisWeek(
+          joinedLate,
+          {},
+          today,
+        ).any((r) => r.status == StepStatus.catchup),
+        isFalse,
+      );
       expect(catchUp(joinedLate, {}, today), isNotEmpty);
     });
 
     test('marks planning steps as past once pregnant', () {
-      expect(resolveStep(step('plan-folic'), pregnant, {}, today).status, StepStatus.past);
+      expect(
+        resolveStep(step('plan-folic'), pregnant, {}, today).status,
+        StepStatus.past,
+      );
     });
 
     test('stops pregnancy steps from being overdue after birth', () {
       final born = pregnant.copyWith(birthDate: '2026-10-01');
-      expect(resolveStep(step('preg-bag'), born, {}, today).status, StepStatus.past);
-      expect(resolveStep(step('baby-register'), born, {}, today).status, StepStatus.overdue);
-      expect(resolveStep(step('baby-6-week'), born, {}, today).status, StepStatus.due);
+      expect(
+        resolveStep(step('preg-bag'), born, {}, today).status,
+        StepStatus.past,
+      );
+      expect(
+        resolveStep(step('baby-register'), born, {}, today).status,
+        StepStatus.overdue,
+      );
+      expect(
+        resolveStep(step('baby-6-week'), born, {}, today).status,
+        StepStatus.due,
+      );
     });
 
     test('builds this week’s list with overdue first', () {
       final list = thisWeek(pregnant, {}, today);
       expect(list, isNotEmpty);
-      final firstNonOverdue = list.indexWhere((r) => r.status != StepStatus.overdue);
+      final firstNonOverdue = list.indexWhere(
+        (r) => r.status != StepStatus.overdue,
+      );
       if (firstNonOverdue > 0) {
-        expect(list.skip(firstNonOverdue).any((r) => r.status == StepStatus.overdue), isFalse);
+        expect(
+          list.skip(firstNonOverdue).any((r) => r.status == StepStatus.overdue),
+          isFalse,
+        );
       }
       expect(list.any((r) => r.step.id == 'preg-glucose'), isTrue);
-      expect(list.every((r) => r.status != StepStatus.done && r.status != StepStatus.past), isTrue);
+      expect(
+        list.every(
+          (r) => r.status != StepStatus.done && r.status != StepStatus.past,
+        ),
+        isTrue,
+      );
     });
 
     test('lists upcoming steps in date order, honouring scheduled dates', () {
-      final progress = {'preg-bag': StepProgress(scheduledFor: addDays(today, 1))};
-      final keys = upcoming(pregnant, progress, today, days: 120)
-          .map((r) => r.progress.scheduledFor ?? r.start!)
-          .toList();
+      final progress = {
+        'preg-bag': StepProgress(scheduledFor: addDays(today, 1)),
+      };
+      final keys = upcoming(
+        pregnant,
+        progress,
+        today,
+        days: 120,
+      ).map((r) => r.progress.scheduledFor ?? r.start!).toList();
       expect([...keys]..sort(), keys);
     });
   });
@@ -157,6 +238,13 @@ void main() {
   test('demo family is 24 weeks pregnant with the glucose test due', () {
     final demo = demoFamily(today);
     expect(pregnancyWeek(demo.profile, today)!.weeks, 24);
-    expect(thisWeek(demo.profile, demo.progress, today).any((r) => r.step.id == 'preg-glucose'), isTrue);
+    expect(
+      thisWeek(
+        demo.profile,
+        demo.progress,
+        today,
+      ).any((r) => r.step.id == 'preg-glucose'),
+      isTrue,
+    );
   });
 }

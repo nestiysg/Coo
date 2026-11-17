@@ -25,21 +25,63 @@ const String cooFont = 'PlusJakartaSans';
 /// Text styles, named by role.
 abstract final class CooText {
   static const display = TextStyle(
-      fontFamily: cooFont, fontSize: 30, height: 1.2, fontWeight: FontWeight.w800, letterSpacing: -0.3, color: CooColors.ink);
+    fontFamily: cooFont,
+    fontSize: 30,
+    height: 1.2,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.3,
+    color: CooColors.ink,
+  );
   static const title = TextStyle(
-      fontFamily: cooFont, fontSize: 24, height: 1.25, fontWeight: FontWeight.w800, letterSpacing: -0.2, color: CooColors.ink);
-  static const heading =
-      TextStyle(fontFamily: cooFont, fontSize: 18, height: 1.33, fontWeight: FontWeight.w700, color: CooColors.ink);
-  static const body =
-      TextStyle(fontFamily: cooFont, fontSize: 15, height: 1.45, fontWeight: FontWeight.w400, color: CooColors.ink);
-  static const bodyBold =
-      TextStyle(fontFamily: cooFont, fontSize: 15, height: 1.45, fontWeight: FontWeight.w600, color: CooColors.ink);
-  static const small =
-      TextStyle(fontFamily: cooFont, fontSize: 13, height: 1.45, fontWeight: FontWeight.w400, color: CooColors.ink);
-  static const smallBold =
-      TextStyle(fontFamily: cooFont, fontSize: 13, height: 1.45, fontWeight: FontWeight.w700, color: CooColors.ink);
-  static const caption =
-      TextStyle(fontFamily: cooFont, fontSize: 11.5, height: 1.35, fontWeight: FontWeight.w700, color: CooColors.ink);
+    fontFamily: cooFont,
+    fontSize: 24,
+    height: 1.25,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.2,
+    color: CooColors.ink,
+  );
+  static const heading = TextStyle(
+    fontFamily: cooFont,
+    fontSize: 18,
+    height: 1.33,
+    fontWeight: FontWeight.w700,
+    color: CooColors.ink,
+  );
+  static const body = TextStyle(
+    fontFamily: cooFont,
+    fontSize: 15,
+    height: 1.45,
+    fontWeight: FontWeight.w400,
+    color: CooColors.ink,
+  );
+  static const bodyBold = TextStyle(
+    fontFamily: cooFont,
+    fontSize: 15,
+    height: 1.45,
+    fontWeight: FontWeight.w600,
+    color: CooColors.ink,
+  );
+  static const small = TextStyle(
+    fontFamily: cooFont,
+    fontSize: 13,
+    height: 1.45,
+    fontWeight: FontWeight.w400,
+    color: CooColors.ink,
+  );
+  static const smallBold = TextStyle(
+    fontFamily: cooFont,
+    fontSize: 13,
+    height: 1.45,
+    fontWeight: FontWeight.w700,
+    color: CooColors.ink,
+  );
+  static const caption = TextStyle(
+    fontFamily: cooFont,
+    fontSize: 11.5,
+    height: 1.35,
+    fontWeight: FontWeight.w700,
+    color: CooColors.ink,
+  );
 }
 
 abstract final class CooRadius {
@@ -67,12 +109,18 @@ ThemeData buildCooTheme() {
       height: 68,
       labelTextStyle: WidgetStateProperty.resolveWith(
         (s) => CooText.caption.copyWith(
-          color: s.contains(WidgetState.selected) ? CooColors.brand : CooColors.muted,
+          color: s.contains(WidgetState.selected)
+              ? CooColors.brand
+              : CooColors.muted,
           fontWeight: FontWeight.w600,
         ),
       ),
       iconTheme: WidgetStateProperty.resolveWith(
-        (s) => IconThemeData(color: s.contains(WidgetState.selected) ? CooColors.brand : CooColors.muted),
+        (s) => IconThemeData(
+          color: s.contains(WidgetState.selected)
+              ? CooColors.brand
+              : CooColors.muted,
+        ),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(

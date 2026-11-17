@@ -28,11 +28,15 @@ bool isValidIsoDate(String value) {
 int toDayNumber(IsoDate date) {
   if (!isValidIsoDate(date)) throw ArgumentError('Invalid date: $date');
   final p = date.trim().split('-').map(int.parse).toList();
-  return DateTime.utc(p[0], p[1], p[2]).millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+  return DateTime.utc(p[0], p[1], p[2]).millisecondsSinceEpoch ~/
+      Duration.millisecondsPerDay;
 }
 
 IsoDate fromDayNumber(int day) {
-  final dt = DateTime.fromMillisecondsSinceEpoch(day * Duration.millisecondsPerDay, isUtc: true);
+  final dt = DateTime.fromMillisecondsSinceEpoch(
+    day * Duration.millisecondsPerDay,
+    isUtc: true,
+  );
   return isoFromDateTime(dt);
 }
 
@@ -51,7 +55,8 @@ DateTime toLocalDateTime(IsoDate date) {
 /// Today's date in the device's local time zone.
 IsoDate todayIso([DateTime? now]) => isoFromDateTime(now ?? DateTime.now());
 
-IsoDate addDays(IsoDate date, int days) => fromDayNumber(toDayNumber(date) + days);
+IsoDate addDays(IsoDate date, int days) =>
+    fromDayNumber(toDayNumber(date) + days);
 
 /// Whole days from [a] to [b] (positive when [b] is later).
 int daysBetween(IsoDate a, IsoDate b) => toDayNumber(b) - toDayNumber(a);
@@ -65,10 +70,33 @@ int calendarMonthsBetween(IsoDate from, IsoDate to) {
   return months;
 }
 
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const _months = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
 const _monthsLong = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
 List<int> _parts(IsoDate d) => d.split('-').map(int.parse).toList();
@@ -76,7 +104,8 @@ List<int> _parts(IsoDate d) => d.split('-').map(int.parse).toList();
 /// "3 Mar", or "3 Mar 2027" when the year differs from [relativeTo].
 String formatShort(IsoDate date, [IsoDate? relativeTo]) {
   final p = _parts(date);
-  final sameYear = relativeTo == null || relativeTo.substring(0, 4) == date.substring(0, 4);
+  final sameYear =
+      relativeTo == null || relativeTo.substring(0, 4) == date.substring(0, 4);
   return '${p[2]} ${_months[p[1] - 1]}${sameYear ? '' : ' ${p[0]}'}';
 }
 
@@ -113,7 +142,9 @@ String relativeDays(IsoDate target, IsoDate today) {
   if (diff == 0) return 'today';
   if (diff == 1) return 'tomorrow';
   if (diff == -1) return 'yesterday';
-  if (diff > 0) return diff < 14 ? 'in $diff days' : 'in ${(diff / 7).round()} weeks';
+  if (diff > 0) {
+    return diff < 14 ? 'in $diff days' : 'in ${(diff / 7).round()} weeks';
+  }
   final ago = -diff;
   return ago < 14 ? '$ago days ago' : '${(ago / 7).round()} weeks ago';
 }

@@ -43,7 +43,10 @@ const List<JourneyStep> journeySteps = [
     tasks: [
       StepTask('book', 'Book a visit with your doctor or gynaecologist'),
       StepTask('meds', 'Review any regular medicines with your doctor'),
-      StepTask('vacc', 'Check you are protected against rubella and chickenpox'),
+      StepTask(
+        'vacc',
+        'Check you are protected against rubella and chickenpox',
+      ),
       StepTask('dental', 'Have a dental check-up'),
     ],
   ),
@@ -56,7 +59,10 @@ const List<JourneyStep> journeySteps = [
     window: StepWindow(Anchor.planning, TimeUnit.day, 0, 14),
     priority: Priority.must,
     tasks: [
-      StepTask('ask', 'Ask your doctor or pharmacist which dose is right for you'),
+      StepTask(
+        'ask',
+        'Ask your doctor or pharmacist which dose is right for you',
+      ),
       StepTask('start', 'Start taking it every day'),
     ],
   ),
@@ -100,7 +106,10 @@ const List<JourneyStep> journeySteps = [
     localNote: 'Leave and benefit rules depend on your country and employer.',
     tasks: [
       StepTask('leave', 'Read your employer’s parental leave policy'),
-      StepTask('insurance', 'Check what your health insurance covers for pregnancy and birth'),
+      StepTask(
+        'insurance',
+        'Check what your health insurance covers for pregnancy and birth',
+      ),
       StepTask('budget', 'Start a simple baby budget'),
     ],
   ),
@@ -113,7 +122,10 @@ const List<JourneyStep> journeySteps = [
     window: StepWindow(Anchor.planning, TimeUnit.day, 180, 365),
     priority: Priority.optional,
     tasks: [
-      StepTask('talk', 'Talk to your doctor if it is taking longer than expected'),
+      StepTask(
+        'talk',
+        'Talk to your doctor if it is taking longer than expected',
+      ),
     ],
   ),
   // ───────────── Pregnancy ─────────────
@@ -142,7 +154,10 @@ const List<JourneyStep> journeySteps = [
     priority: Priority.must,
     tasks: [
       StepTask('read', 'Read the warning signs list'),
-      StepTask('number', 'Save your provider’s or maternity unit’s phone number'),
+      StepTask(
+        'number',
+        'Save your provider’s or maternity unit’s phone number',
+      ),
     ],
   ),
   JourneyStep(
@@ -170,7 +185,10 @@ const List<JourneyStep> journeySteps = [
     record: RecordCategory.health,
     tasks: [
       StepTask('book', 'Book the scan'),
-      StepTask('screening', 'Decide whether you want the screening tests offered'),
+      StepTask(
+        'screening',
+        'Decide whether you want the screening tests offered',
+      ),
       StepTask('save', 'Save the scan report and confirmed due date'),
     ],
   ),
@@ -270,7 +288,10 @@ const List<JourneyStep> journeySteps = [
     priority: Priority.recommended,
     tasks: [
       StepTask('carseat', 'Buy and fit a rear-facing car seat'),
-      StepTask('sleep', 'Set up a safe sleep space: firm flat mattress, nothing else in the cot'),
+      StepTask(
+        'sleep',
+        'Set up a safe sleep space: firm flat mattress, nothing else in the cot',
+      ),
       StepTask('feeding', 'Prepare feeding supplies'),
       StepTask('clothes', 'Wash first clothes and blankets'),
     ],
@@ -313,7 +334,10 @@ const List<JourneyStep> journeySteps = [
     record: RecordCategory.health,
     localNote: 'Whether this test is routine depends on your country.',
     tasks: [
-      StepTask('ask', 'Ask your provider which late-pregnancy tests they offer'),
+      StepTask(
+        'ask',
+        'Ask your provider which late-pregnancy tests they offer',
+      ),
     ],
   ),
   JourneyStep(
@@ -383,7 +407,8 @@ const List<JourneyStep> journeySteps = [
     window: StepWindow(Anchor.birth, TimeUnit.day, 0, 42),
     priority: Priority.must,
     record: RecordCategory.documents,
-    localNote: 'Deadlines vary by country, often between 2 and 6 weeks after birth.',
+    localNote:
+        'Deadlines vary by country, often between 2 and 6 weeks after birth.',
     tasks: [
       StepTask('deadline', 'Check your local registration deadline'),
       StepTask('register', 'Register the birth'),
@@ -415,7 +440,10 @@ const List<JourneyStep> journeySteps = [
     window: StepWindow(Anchor.birth, TimeUnit.day, 7, 30),
     priority: Priority.recommended,
     tasks: [
-      StepTask('daily', 'Do short tummy-time sessions daily while baby is awake'),
+      StepTask(
+        'daily',
+        'Do short tummy-time sessions daily while baby is awake',
+      ),
     ],
   ),
   JourneyStep(
@@ -428,7 +456,10 @@ const List<JourneyStep> journeySteps = [
     priority: Priority.recommended,
     tasks: [
       StepTask('checkin', 'Check in with each other honestly'),
-      StepTask('talk', 'Talk to your doctor if low mood lasts more than two weeks'),
+      StepTask(
+        'talk',
+        'Talk to your doctor if low mood lasts more than two weeks',
+      ),
     ],
   ),
   JourneyStep(
@@ -503,7 +534,10 @@ const List<JourneyStep> journeySteps = [
     tasks: [
       StepTask('signs', 'Look for signs of readiness'),
       StepTask('first', 'Offer first foods, one new food at a time'),
-      StepTask('allergens', 'Ask your doctor how to introduce common allergens'),
+      StepTask(
+        'allergens',
+        'Ask your doctor how to introduce common allergens',
+      ),
     ],
   ),
   JourneyStep(
@@ -517,7 +551,10 @@ const List<JourneyStep> journeySteps = [
     tasks: [
       StepTask('gates', 'Fit stair gates'),
       StepTask('furniture', 'Anchor heavy furniture to the wall'),
-      StepTask('small', 'Store medicines, cleaners and small objects out of reach'),
+      StepTask(
+        'small',
+        'Store medicines, cleaners and small objects out of reach',
+      ),
     ],
   ),
   JourneyStep(
@@ -553,7 +590,8 @@ const List<JourneyStep> journeySteps = [
     stage: StageId.baby,
     title: 'First birthday check and vaccines',
     summary: 'Usually around 12 months',
-    why: 'Another vaccine round and a review of growth, development and eating.',
+    why:
+        'Another vaccine round and a review of growth, development and eating.',
     window: StepWindow(Anchor.birth, TimeUnit.month, 12, 13),
     priority: Priority.must,
     record: RecordCategory.vaccines,
@@ -688,9 +726,7 @@ const List<JourneyStep> journeySteps = [
     window: StepWindow(Anchor.birth, TimeUnit.month, 40, 44),
     priority: Priority.recommended,
     record: RecordCategory.health,
-    tasks: [
-      StepTask('book', 'Book a dental check-up'),
-    ],
+    tasks: [StepTask('book', 'Book a dental check-up')],
   ),
   JourneyStep(
     id: 'pre-4y',

@@ -91,6 +91,16 @@ jobs:
           done
           echo "PROFILE_UUID=$PROFILE_UUID" >> "$GITHUB_ENV"
 
+          # Sign in with Apple is switched on only when the profile allows it (the capability is
+          # enabled on the com.nestiy.coo app ID and the profile was made again afterwards).
+          if /usr/libexec/PlistBuddy -c 'Print Entitlements:com.apple.developer.applesignin' "$RUNNER_TEMP/profile.plist" >/dev/null 2>&1; then
+            echo "Sign in with Apple: on"
+            echo "APPLE_SIGN_IN=true" >> "$GITHUB_ENV"
+          else
+            echo "::notice::Sign in with Apple is off: the provisioning profile doesn't include it yet (see README, TestFlight)."
+            echo "APPLE_SIGN_IN=false" >> "$GITHUB_ENV"
+          fi
+
       - name: Use the App Store signing for this build
         run: |
           # Only the Runner target uses Release.xcconfig, so the pods keep their own settings.
@@ -101,6 +111,9 @@ jobs:
           CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Distribution
           PROVISIONING_PROFILE_SPECIFIER = $PROFILE_UUID
           XC
+          if [ "$APPLE_SIGN_IN" = "true" ]; then
+            echo "CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements" >> ios/Flutter/Release.xcconfig
+          fi
 
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PL
           <?xml version="1.0" encoding="UTF-8"?>
@@ -125,6 +138,7 @@ jobs:
           BUILD_NUMBER=$GITHUB_RUN_NUMBER
           echo "Build number: $BUILD_NUMBER"
           flutter build ipa --release --build-number=$BUILD_NUMBER \
+            --dart-define=COO_APPLE_SIGN_IN=$APPLE_SIGN_IN \
             --export-options-plist="$RUNNER_TEMP/ExportOptions.plist"
           ls -la build/ios/ipa
 
