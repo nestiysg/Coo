@@ -125,3 +125,12 @@ If a secret is missing, the first step stops and names it.
 5. Country packs: localised vaccine schedules, paperwork and school rules
 6. Growth percentile charts (WHO standards), and support for more than one child
 7. Export or share records, for example a vaccination record for school registration
+
+## Android
+
+`.github/workflows/android-play.yml` ("Android Play") builds Coo for Android whenever the Android project
+changes: `coo-apk-N` under the run's *Artifacts* is an APK to install straight on a phone. With the four
+`PLAY_` upload-key secrets it also makes the signed bundle for Google Play (`coo-aab-N`). Nothing goes to
+Google Play without the owner's approval: run the workflow with "upload" ticked, or push a `play-*` tag
+(needs `PLAY_SERVICE_ACCOUNT_JSON`, and the app made in Play Console with its first bundle uploaded by
+hand). versionCode = 1000 + run number.
