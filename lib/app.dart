@@ -137,8 +137,8 @@ class _HomeShellState extends State<HomeShell> {
           ),
           CooTab(
             label: 'Baby',
-            icon: Icons.child_care_outlined,
-            activeIcon: Icons.child_care,
+            icon: Icons.child_friendly_outlined,
+            activeIcon: Icons.child_friendly,
           ),
           CooTab(
             label: 'Vault',
