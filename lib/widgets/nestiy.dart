@@ -22,9 +22,24 @@ enum NestiyPose {
   rest,
   listening,
   generic,
-  party;
+  party,
 
-  String get asset => 'assets/nestiy/$name.webp';
+  // Coo's own poses (website v284, approved by the owner in Admin > Mascot, Dec 2026).
+  cooHeart('coo-heart'),
+  cooEgg('coo-egg'),
+  cooBottle('coo-bottle'),
+  cooBlocks('coo-blocks'),
+  cooCrayon('coo-crayon'),
+  cooSchoolbag('coo-schoolbag'),
+  cooCheckup('coo-checkup'),
+  cooSticker('coo-sticker'),
+  cooRuler('coo-ruler'),
+  cooFolder('coo-folder');
+
+  const NestiyPose([this.file]);
+  final String? file;
+
+  String get asset => 'assets/nestiy/${file ?? name}.webp';
 }
 
 /// Tests turn this off so screens can settle (the hover repeats for ever).

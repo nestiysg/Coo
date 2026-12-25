@@ -147,13 +147,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Text('Explore a sample family', style: CooText.title),
               const SizedBox(height: 12),
               ListTile(
-                leading: const NestiyImage(NestiyPose.idea, size: 48),
+                leading: const NestiyImage(NestiyPose.cooEgg, size: 48),
                 title: Text('Expecting', style: CooText.bodyBold),
                 subtitle: const Text('24 weeks pregnant'),
                 onTap: () => Navigator.pop(c, false),
               ),
               ListTile(
-                leading: const NestiyImage(NestiyPose.sleeping, size: 48),
+                leading: const NestiyImage(NestiyPose.cooBottle, size: 48),
                 title: Text('With a newborn', style: CooText.bodyBold),
                 subtitle: const Text('6 weeks old, with feeds and growth'),
                 onTap: () => Navigator.pop(c, true),
@@ -281,19 +281,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     for (final (s, art, title, sub) in [
       (
         _Situation.planning,
-        const NestiyImage(NestiyPose.thinking, size: 60),
+        const NestiyImage(NestiyPose.cooHeart, size: 60),
         'We’re planning a baby',
         'Get ready before pregnancy',
       ),
       (
         _Situation.expecting,
-        const NestiyImage(NestiyPose.idea, size: 60),
+        const NestiyImage(NestiyPose.cooEgg, size: 60),
         'We’re expecting',
         'Week-by-week pregnancy steps',
       ),
       (
         _Situation.born,
-        const NestiyImage(NestiyPose.celebrate, size: 60),
+        const NestiyImage(NestiyPose.cooBottle, size: 60),
         'Our child is here',
         'From newborn to school',
       ),

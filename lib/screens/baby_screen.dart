@@ -57,7 +57,7 @@ class _BabyScreenState extends State<BabyScreen> {
           children: [
             Text('Baby', style: CooText.display),
             EmptyState(
-              art: const NestiyImage(NestiyPose.sleeping, size: 130),
+              art: const NestiyImage(NestiyPose.cooEgg, size: 130),
               title: 'Feeding and growth start when ${p.childName} arrives',
               body: 'Then you can log feeds in one tap, get a reminder before the next one, and follow weight and height here.',
             ),

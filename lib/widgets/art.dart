@@ -24,15 +24,14 @@ Color stageColor(StageId stage) => switch (stage) {
   StageId.school => const Color(0xFF6C6FE0),
 };
 
-/// Nestiy's pose for each stage of the journey. (Poses with a prop for each stage, such as an
-/// egg, a bottle or a school bag, are still to be drawn and approved in Admin > Mascot.)
+/// Nestiy's pose for each stage of the journey, each with the stage's prop.
 NestiyPose stagePose(StageId stage) => switch (stage) {
-  StageId.planning => NestiyPose.thinking,
-  StageId.pregnancy => NestiyPose.idea,
-  StageId.baby => NestiyPose.sleeping,
-  StageId.toddler => NestiyPose.party,
-  StageId.preschool => NestiyPose.generic,
-  StageId.school => NestiyPose.travel,
+  StageId.planning => NestiyPose.cooHeart,
+  StageId.pregnancy => NestiyPose.cooEgg,
+  StageId.baby => NestiyPose.cooBottle,
+  StageId.toddler => NestiyPose.cooBlocks,
+  StageId.preschool => NestiyPose.cooCrayon,
+  StageId.school => NestiyPose.cooSchoolbag,
 };
 
 /// The stage's picture on hero cards: Nestiy in the stage's pose.
@@ -85,21 +84,21 @@ final List<CategoryMeta> categories = [
     RecordCategory.health,
     'Health & scans',
     'Check-ups, scans, test results',
-    NestiyPose.listening,
+    NestiyPose.cooCheckup,
     () => CooColors.peachSoft,
   ),
   CategoryMeta(
     RecordCategory.vaccines,
     'Vaccines',
     'Every dose, with date',
-    NestiyPose.wink,
+    NestiyPose.cooSticker,
     () => CooColors.tealSoft,
   ),
   CategoryMeta(
     RecordCategory.growth,
     'Growth',
     'Weight, height, head size',
-    NestiyPose.flying,
+    NestiyPose.cooRuler,
     () => CooColors.sunSoft,
   ),
   CategoryMeta(
@@ -113,7 +112,7 @@ final List<CategoryMeta> categories = [
     RecordCategory.documents,
     'Documents',
     'Certificates, IDs, school forms',
-    NestiyPose.working,
+    NestiyPose.cooFolder,
     () => CooColors.lilacSoft,
   ),
 ];

@@ -16,12 +16,13 @@ family (Coo, Bo, Pip) is gone.
 - Nestiy: `lib/widgets/nestiy.dart` (`NestiyImage`, `NestiyPose`), pictures in `assets/nestiy/`:
   the approved poses from the WebSite repo's `brand/bramble/png/`, trimmed of empty margins and
   saved at 640 px. Add a pose by copying another approved picture; never redraw the character.
-- Each stage's pose: `stagePose` in `lib/widgets/art.dart`. New poses are drawn the way My Wallet's
-  were: the WebSite chat adds them to nestiy.com Admin > Mascot, the owner draws them with Gemini and
-  approves them, then `python3 deploy/tools/mascot_export.py OUT` (WebSite repo) exports them. Asked
-  for on 25 Dec 2026 (coo-heart, coo-egg, coo-bottle, coo-blocks, coo-crayon, coo-schoolbag,
-  coo-checkup, coo-sticker, coo-ruler, coo-folder); until they are approved the closest approved pose
-  stands in.
+- Coo's own poses (website v284, approved by the owner in Admin > Mascot, 25 Dec 2026), each stage with
+  its prop (`stagePose`): planning coo-heart, pregnancy coo-egg, baby coo-bottle, toddler coo-blocks,
+  preschool coo-crayon, school coo-schoolbag; Vault: health coo-checkup, vaccines coo-sticker, growth
+  coo-ruler, milestones celebrate, documents coo-folder. New poses are drawn the way My Wallet's were:
+  the WebSite chat adds them to nestiy.com Admin > Mascot, the owner draws and approves them with
+  Gemini, then `python3 deploy/tools/mascot_export.py OUT` (WebSite repo) exports them
+  (`OUT/masters/coo-*.png`; Coo's copies here are trimmed and saved at 640 px).
 - The official Nestiy logo stays on the welcome screen, sign-in and splash.
 - Screens for reviews: `COO_CAPTURE=<dir> flutter test test/capture_test.dart` (light and dark).
   `coo-compare-light.png` / `coo-compare-dark.png` here: before and after.
