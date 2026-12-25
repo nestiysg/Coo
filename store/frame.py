@@ -4,7 +4,7 @@ icon and feature graphic.
     STORE_SHOTS=store/raw flutter test test/store_screenshots_test.dart
     python3 store/frame.py
 
-Writes store/appstore/{iphone-large,iphone,ipad}/, store/play/screenshots/, store/play/app-icon-512.png
+Writes store/appstore/{iphone-large,iphone}/, store/play/screenshots/, store/play/app-icon-512.png
 and store/play/feature-graphic-1024x500.png. The look follows My Wallet's store/frame.py.
 """
 from pathlib import Path
@@ -31,7 +31,6 @@ SHOTS = {
 DEVICES = {
     "iphone-large": dict(out="appstore/iphone-large", screen_w=1050, pad=110, radius=96, h1=92, h2=44, nestiy=260, s=3),
     "iphone": dict(out="appstore/iphone", screen_w=960, pad=100, radius=88, h1=84, h2=40, nestiy=240, s=3),
-    "ipad": dict(out="appstore/ipad", screen_w=1540, pad=120, radius=56, h1=124, h2=58, nestiy=350, s=2),
     "android": dict(out="play/screenshots", screen_w=830, pad=80, radius=56, h1=74, h2=34, nestiy=205, s=2.7),
 }
 

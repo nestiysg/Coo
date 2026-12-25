@@ -20,7 +20,6 @@ final _out = Platform.environment['STORE_SHOTS'];
 const _devices = [
   ('iphone', Size(402, 874), 3.0, 62.0, 34.0), // 6.3": 1206 x 2622
   ('iphone-large', Size(440, 956), 3.0, 62.0, 34.0), // 6.9": 1320 x 2868
-  ('ipad', Size(1032, 1376), 2.0, 32.0, 20.0), // 13": 2064 x 2752
   ('android', Size(400, 800), 2.7, 28.0, 16.0), // Google Play: 1080 x 2160
 ];
 

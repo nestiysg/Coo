@@ -12,9 +12,9 @@ Bundle ID `com.nestiy.coo`, version **1.2.0**. Everything is free and nothing is
 - [ ] **Sources that open for the health steps.** Apple asks for easy-to-find sources for health
       information (guideline 1.4.1). Coo shows them as plain text, and only for Singapore, US, UK and
       Australia steps. *Needs an app update.*
-- [ ] **iPhone only, or iPad too?** Coo runs on both today, so iPad screenshots are required (they are in
-      this pack). My Wallet is iPhone only. Decide before the first release: iPad support can't be taken
-      away from an app once people have it.
+- [ ] **Submit build 9 or later.** From build 9 Coo is iPhone only, so no iPad screenshots are needed. Builds
+      6 to 8 still count as iPad apps. (iPad owners can still run it, in an iPhone-sized window, and Apple may
+      test it that way.)
 - [ ] **On TestFlight:** Apple, Google and email sign-in all work, and so does Family → Delete account.
 - [ ] **A review account:** a normal nestiy.com account you keep, with a strong password. Sign in to Coo
       with it once and add a family.
@@ -84,7 +84,6 @@ Drag in all eight, in order (01 to 08).
 | --- | --- | --- |
 | iPhone 6.9" (required) | `appstore/iphone-large` | 1320 × 2868 |
 | iPhone 6.3" (optional) | `appstore/iphone` | 1206 × 2622 |
-| iPad 13" (required while Coo runs on iPad) | `appstore/ipad` | 2064 × 2752 |
 
 ### Header and Search Results artwork
 In the artwork box with the **Header** and **Search Results** tabs, upload:
@@ -149,7 +148,7 @@ parenting,newborn,pregnancy,feeding,breastfeeding,tracker,milestones,growth,chec
 | Support URL | `https://www.nestiy.com/#contact` |
 | Marketing URL | leave empty until Coo is announced on nestiy.com |
 | Copyright | `2026 Nestiy` |
-| Build | the newest one you have tested on TestFlight |
+| Build | build 9 or later, tested on TestFlight |
 | Version release | **Manually release this version** |
 
 ### App Review Information
