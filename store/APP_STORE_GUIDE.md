@@ -86,6 +86,16 @@ Drag in all eight, in order (01 to 08).
 | iPhone 6.3" (optional) | `appstore/iphone` | 1206 × 2622 |
 | iPad 13" (required while Coo runs on iPad) | `appstore/ipad` | 2064 × 2752 |
 
+### Header and Search Results artwork
+In the artwork box with the **Header** and **Search Results** tabs, upload:
+
+| Tab | File |
+| --- | --- |
+| Header | `appstore/featuring/header-5244x2950.png` |
+| Search Results | `appstore/featuring/search-results-3840x1646.png` |
+
+Then click **Preview** to check the crop. The pictures have no words, and the main Nestiy is in the middle.
+
 ### Promotional text (170 max)
 ```
 From first dream to first day of school. See what's next each week, log feeds in one tap, and keep check-ups, growth, milestones and documents in one place.
