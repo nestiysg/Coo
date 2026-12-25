@@ -7,9 +7,11 @@ import 'package:provider/provider.dart';
 import '../data/dates.dart';
 import '../data/feeding.dart';
 import '../data/models.dart';
+import '../data/sources.dart';
 import '../data/store.dart';
 import '../services/feed_reminders.dart';
 import '../theme.dart';
+import '../widgets/links.dart';
 import '../widgets/nestiy.dart';
 import '../widgets/live_clock.dart';
 import '../widgets/ui.dart';
@@ -134,6 +136,13 @@ class _BabyScreenState extends State<BabyScreen> {
             'has fewer wet nappies or seems unwell.',
             style: CooText.small.copyWith(color: CooColors.muted),
           ),
+          const SizedBox(height: 6),
+          for (final s in feedingSources)
+            LinkRow(
+              icon: Icons.menu_book_rounded,
+              label: 'Source: ${s.name}',
+              url: s.url,
+            ),
         ],
       ),
     );

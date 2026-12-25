@@ -9,7 +9,7 @@ What to do in https://play.google.com/console, in order. Package name `com.nesti
       and check-ups, so expect this to apply. An Organisation account needs a free **D-U-N-S number**, which
       can take up to 30 days. If your account is Personal, sort this out first.
 - [ ] **A doctor, midwife or child health nurse has checked Coo's guidance.** Not done yet.
-- [ ] **A tappable Privacy Policy link in the app.** *Needs a small app update.*
+- [x] **Privacy Policy link and health sources in the app**, from the next Android build.
 - [ ] **Coo has been tried on a real Android phone:** it opens, email sign-in works, reminders arrive.
 - [ ] A review account (the same one as for Apple).
 

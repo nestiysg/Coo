@@ -89,8 +89,9 @@ StepWindow _w(TimeUnit u, num from, num to) =>
 
 /* ───────────── Singapore ───────────── */
 
-const _sgSrc = 'National Childhood Immunisation Schedule (HealthHub)';
-const _sgUrl = 'https://www.healthhub.sg';
+const _sgSrc = 'HealthHub Singapore: Childhood immunisations';
+const _sgUrl =
+    'https://www.healthhub.sg/well-being-and-lifestyle/personal-care/all-you-need-to-know-about-vaccinations';
 
 final _sg = CountryPack(
   code: 'SG',
@@ -194,8 +195,8 @@ final _sg = CountryPack(
 
 /* ───────────── United States ───────────── */
 
-const _usSrc = 'CDC child immunization schedule';
-const _usUrl = 'https://www.cdc.gov/vaccines/';
+const _usSrc = 'CDC (US): Vaccines by age';
+const _usUrl = 'https://www.cdc.gov/vaccines/by-age/index.html';
 
 final _us = CountryPack(
   code: 'US',
@@ -289,7 +290,7 @@ final _us = CountryPack(
 
 /* ───────────── United Kingdom ───────────── */
 
-const _gbSrc = 'NHS vaccinations and when to have them';
+const _gbSrc = 'NHS (UK): Vaccinations and when to have them';
 const _gbUrl =
     'https://www.nhs.uk/vaccinations/nhs-vaccinations-and-when-to-have-them/';
 
@@ -381,8 +382,9 @@ final _gb = CountryPack(
 
 /* ───────────── Australia ───────────── */
 
-const _auSrc = 'National Immunisation Program schedule';
-const _auUrl = 'https://www.health.gov.au/topics/immunisation';
+const _auSrc = 'Australian Government: Childhood immunisation schedule';
+const _auUrl =
+    'https://www.health.gov.au/childhood-immunisation/immunisation-schedule';
 
 final _au = CountryPack(
   code: 'AU',

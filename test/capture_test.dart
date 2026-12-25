@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'app_test.dart' show pumpApp, tapText, tapTab, openSample;
+import 'app_test.dart' show pumpApp, tapText, tapTab, openSample, scrollTo;
 
 final _out = Platform.environment['COO_CAPTURE'];
 
@@ -72,8 +72,9 @@ void main() {
       await _shot(tester, '1-welcome-$mode');
 
       await openSample(tester);
-      if (find.text('Not now').evaluate().isNotEmpty)
+      if (find.text('Not now').evaluate().isNotEmpty) {
         await tapText(tester, 'Not now');
+      }
       await _shot(tester, '2-journey-$mode');
 
       await tester.tap(find.textContaining('Due by').hitTestable().first);
@@ -86,13 +87,18 @@ void main() {
       await _shot(tester, '4-vault-$mode');
       await tapTab(tester, 'Family');
       await _shot(tester, '5-family-$mode');
+      await scrollTo(tester, 'Terms of Use');
+      await _shot(tester, '9-privacy-$mode');
+      await tapText(tester, 'See the health sources');
+      await _shot(tester, '10-sources-$mode');
     }, skip: _out == null);
 
     testWidgets('capture baby $mode', (tester) async {
       final app = await pumpApp(tester, phone: phone);
       await openSample(tester, born: true);
-      if (find.text('Not now').evaluate().isNotEmpty)
+      if (find.text('Not now').evaluate().isNotEmpty) {
         await tapText(tester, 'Not now');
+      }
       await _shot(tester, '6-journey-baby-$mode');
       await tapTab(tester, 'Baby');
       await _shot(tester, '7-baby-$mode');

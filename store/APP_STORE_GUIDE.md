@@ -7,11 +7,9 @@ Bundle ID `com.nestiy.coo`, version **1.2.0**. Everything is free and nothing is
 
 - [ ] **A doctor, midwife or child health nurse has checked Coo's guidance.** Coo tells parents when to have
       tests, vaccines and check-ups, so a mistake could matter. This hasn't been done yet.
-- [ ] **A tappable Privacy Policy link in the app.** Apple asks for one inside the app (guideline 5.1.1).
-      Coo only names nestiy.com in text today. *Needs a small app update.*
-- [ ] **Sources that open for the health steps.** Apple asks for easy-to-find sources for health
-      information (guideline 1.4.1). Coo shows them as plain text, and only for Singapore, US, UK and
-      Australia steps. *Needs an app update.*
+- [x] **Privacy Policy and Terms links in the app** (Family tab and the sign-in page), from build 9.
+- [x] **Health sources that open:** on every health step, under the feeding page, and all together in
+      Family → See the health sources, from build 9.
 - [ ] **Submit build 9 or later.** From build 9 Coo is iPhone only, so no iPad screenshots are needed. Builds
       6 to 8 still count as iPad apps. (iPad owners can still run it, in an iPhone-sized window, and Apple may
       test it that way.)
@@ -160,7 +158,7 @@ Coo is a free planner for parents. It keeps checklists, dates, feeds and records
 
 No sign-in is needed to try it: on the first screen tap "Explore with a sample family", then "With a newborn" or "Expecting". Signing in (Apple, Google or email) only saves the journey to the user's Nestiy account. The review account above can be used for that. To delete the account in the app: Family > Delete account.
 
-Coo gives general information only. It is not a medical device, does not diagnose, treat or calculate doses, and tells users on every step to follow their own doctor or midwife. Steps for Singapore, the US, the UK and Australia name their official source.
+Coo gives general information only. It is not a medical device, does not diagnose, treat or calculate doses, and tells users on every step to follow their own doctor or midwife. Every health step links to an official source (such as the NHS or CDC), and Family > See the health sources lists them all. The Privacy Policy is in the Family tab.
 
 Feeding reminders are local notifications, asked for only when they are first needed. There are no purchases, no ads and no tracking.
 ```

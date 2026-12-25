@@ -6,6 +6,7 @@ import '../services/api_client.dart';
 import '../services/auth_service.dart';
 import '../services/config.dart';
 import '../theme.dart';
+import '../widgets/links.dart';
 import '../widgets/country_picker.dart';
 import '../widgets/ui.dart';
 
@@ -196,9 +197,23 @@ class _AccountScreenState extends State<AccountScreen> {
             const SizedBox(height: 18),
             Text(
               'One account for every Nestiy app and nestiy.com. By continuing you agree to the Nestiy Terms of Use '
-              'and Privacy Policy (nestiy.com). You can delete your account at any time in Coo › Family.',
+              'and Privacy Policy. You can delete your account at any time in Coo › Family.',
               style: CooText.small.copyWith(color: CooColors.muted),
               textAlign: TextAlign.center,
+            ),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              children: [
+                TextButton(
+                  onPressed: () => openLink(context, termsUrl),
+                  child: const Text('Terms of Use'),
+                ),
+                TextButton(
+                  onPressed: () => openLink(context, privacyPolicyUrl),
+                  child: const Text('Privacy Policy'),
+                ),
+              ],
             ),
             if (widget.prompt) ...[
               const SizedBox(height: 10),

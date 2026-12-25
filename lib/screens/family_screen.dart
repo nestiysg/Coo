@@ -12,10 +12,12 @@ import '../services/auth_service.dart';
 import '../services/sync_service.dart';
 import '../services/theme_controller.dart';
 import '../theme.dart';
+import '../widgets/links.dart';
 import '../widgets/country_picker.dart';
 import '../widgets/art.dart';
 import '../widgets/nestiy.dart';
 import '../widgets/ui.dart';
+import 'sources_screen.dart';
 
 class FamilyScreen extends StatefulWidget {
   const FamilyScreen({super.key});
@@ -214,8 +216,29 @@ class _FamilyScreenState extends State<FamilyScreen> {
                   'midwife and local authorities. In an emergency, call your local emergency number.',
                   style: CooText.small.copyWith(color: CooColors.muted),
                 ),
+                const SizedBox(height: 4),
+                TextButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const SourcesScreen(),
+                    ),
+                  ),
+                  icon: const Icon(Icons.menu_book_rounded, size: 18),
+                  label: const Text('See the health sources'),
+                ),
               ],
             ),
+          ),
+          const SizedBox(height: 10),
+          const LinkRow(
+            icon: Icons.lock_outline_rounded,
+            label: 'Privacy Policy',
+            url: privacyPolicyUrl,
+          ),
+          const LinkRow(
+            icon: Icons.description_outlined,
+            label: 'Terms of Use',
+            url: termsUrl,
           ),
           const SizedBox(height: 16),
           CooButton(

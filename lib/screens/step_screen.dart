@@ -5,9 +5,11 @@ import '../data/content.dart';
 import '../data/dates.dart';
 import '../data/engine.dart';
 import '../data/models.dart';
+import '../data/sources.dart';
 import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/art.dart';
+import '../widgets/links.dart';
 import '../widgets/nestiy.dart';
 import '../widgets/own_step_sheet.dart';
 import '../widgets/ui.dart';
@@ -179,11 +181,12 @@ class StepScreen extends StatelessWidget {
                     ),
                   ),
                 ],
-                if (step.sourceName != null) ...[
+                if (sourceOf(step) case final source?) ...[
                   const SizedBox(height: 8),
-                  SelectableText(
-                    'Source: ${step.sourceName} · ${step.sourceUrl}',
-                    style: CooText.small.copyWith(color: CooColors.muted),
+                  LinkRow(
+                    icon: Icons.menu_book_rounded,
+                    label: 'Source: ${source.name}',
+                    url: source.url,
                   ),
                 ],
                 const Divider(height: 36),
