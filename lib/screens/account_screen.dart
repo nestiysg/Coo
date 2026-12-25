@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart' show PlatformException;
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -152,7 +153,7 @@ class _AccountScreenState extends State<AccountScreen> {
               if (AppConfig.appleSignInAvailable) ...[
                 _SocialButton(
                   label: 'Continue with Apple',
-                  icon: Icons.apple,
+                  icon: const Icon(Icons.apple, size: 24),
                   // Apple's guidelines: a black button in light mode, a white one in dark mode.
                   background: CooTheme.isDark ? Colors.white : Colors.black,
                   foreground: CooTheme.isDark ? Colors.black : Colors.white,
@@ -166,10 +167,21 @@ class _AccountScreenState extends State<AccountScreen> {
               if (AppConfig.googleSignInAvailable) ...[
                 _SocialButton(
                   label: 'Continue with Google',
-                  icon: Icons.g_mobiledata_rounded,
-                  background: CooColors.white,
-                  foreground: CooColors.ink,
-                  border: true,
+                  // Google's own logo and button colours (its sign-in branding guidelines).
+                  icon: SvgPicture.asset(
+                    'assets/brand/google_g.svg',
+                    width: 20,
+                    height: 20,
+                  ),
+                  background: CooTheme.isDark
+                      ? const Color(0xFF131314)
+                      : Colors.white,
+                  foreground: CooTheme.isDark
+                      ? const Color(0xFFE3E3E3)
+                      : const Color(0xFF1F1F1F),
+                  border: CooTheme.isDark
+                      ? const Color(0xFF8E918F)
+                      : const Color(0xFF747775),
                   onPressed: _busy
                       ? null
                       : () => _run(
@@ -373,19 +385,19 @@ class _SocialButton extends StatelessWidget {
     required this.background,
     required this.foreground,
     required this.onPressed,
-    this.border = false,
+    this.border,
   });
   final String label;
-  final IconData icon;
+  final Widget icon;
   final Color background;
   final Color foreground;
   final VoidCallback? onPressed;
-  final bool border;
+  final Color? border;
 
   @override
   Widget build(BuildContext context) => FilledButton.icon(
     onPressed: onPressed,
-    icon: Icon(icon, size: 24),
+    icon: icon,
     label: Text(
       label,
       style: const TextStyle(
@@ -400,7 +412,7 @@ class _SocialButton extends StatelessWidget {
       minimumSize: const Size(double.infinity, 52),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(CooRadius.sm),
-        side: border ? BorderSide(color: CooColors.ink) : BorderSide.none,
+        side: border != null ? BorderSide(color: border!) : BorderSide.none,
       ),
     ),
   );
