@@ -69,7 +69,10 @@ class _NextFeedStripState extends State<NextFeedStrip> {
           'Due ${formatClock(due)}${side == null ? '' : ' · offer the ${sideLabel(side).toLowerCase()} side'}';
     }
     return DecoratedBox(
-      decoration: Puffy.tile(radius: CooRadius.md),
+      decoration: Puffy.tile(
+        radius: CooRadius.md,
+        tint: late ? CooColors.peachSoft : CooColors.sunSoft,
+      ),
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(

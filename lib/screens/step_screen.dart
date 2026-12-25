@@ -57,7 +57,7 @@ class StepScreen extends StatelessWidget {
               height: 300,
               margin: const EdgeInsets.fromLTRB(12, 0, 12, 0),
               decoration: BoxDecoration(
-                color: CooColors.soft,
+                color: stageTint[step.stage],
                 borderRadius: const BorderRadius.vertical(
                   bottom: Radius.circular(28),
                 ),
@@ -110,7 +110,10 @@ class StepScreen extends StatelessWidget {
                       width: 52,
                       height: 52,
                       alignment: Alignment.center,
-                      decoration: Puffy.inset(radius: 26),
+                      decoration: Puffy.inset(
+                        radius: 26,
+                        color: CooColors.peachSoft,
+                      ),
                       child: const NestiyImage(NestiyPose.talking, size: 46),
                     ),
                     const SizedBox(width: 14),

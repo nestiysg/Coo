@@ -14,9 +14,9 @@ import '../widgets/nestiy.dart';
 import '../widgets/live_clock.dart';
 import '../widgets/ui.dart';
 
-// Breast feeds in Nestiy green, bottles in sky blue (as My Wallet's chart colours).
-const _breastColor = Color(0xFF2E9B57);
-const _bottleColor = Color(0xFF2B8FD6);
+// Breast feeds in coral, bottles in teal (Coo's own colours).
+const _breastColor = Color(0xFFFF7A6B);
+const _bottleColor = Color(0xFF2A9E8F);
 
 /// Feeding and growth, for after the baby is born: open it and log a feed in one tap.
 class BabyScreen extends StatefulWidget {
@@ -167,7 +167,7 @@ class _NextFeedCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: Puffy.tile(radius: CooRadius.lg),
+      decoration: Puffy.tile(radius: CooRadius.lg, tint: CooColors.peachSoft),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

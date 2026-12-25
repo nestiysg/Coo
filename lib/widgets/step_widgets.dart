@@ -33,7 +33,7 @@ class HeroStepCard extends StatelessWidget {
           children: [
             Container(
               height: 210,
-              decoration: Puffy.inset(),
+              decoration: Puffy.inset(color: stageTint[step.stage]),
               child: Stack(
                 children: [
                   Positioned(
@@ -111,7 +111,7 @@ class MiniStepCard extends StatelessWidget {
           children: [
             Container(
               height: 116,
-              decoration: Puffy.inset(radius: 14),
+              decoration: Puffy.inset(radius: 14, color: stageTint[step.stage]),
               child: Stack(
                 children: [
                   Align(

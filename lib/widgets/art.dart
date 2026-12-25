@@ -4,10 +4,24 @@ import '../data/models.dart';
 import '../theme.dart';
 import 'nestiy.dart';
 
-/// Background behind each stage's picture: the neutral inner panel of the puffy tiles
-/// (follows the light / dark theme).
+/// Coo's soft colour for each stage, behind Nestiy (follows the light / dark theme).
 Map<StageId, Color> get stageTint => {
-  for (final s in StageId.values) s: CooColors.soft,
+  StageId.planning: CooColors.pinkSoft,
+  StageId.pregnancy: CooColors.peachSoft,
+  StageId.baby: CooColors.sunSoft,
+  StageId.toddler: CooColors.tealSoft,
+  StageId.preschool: CooColors.cream,
+  StageId.school: CooColors.lilacSoft,
+};
+
+/// The stage's strong colour, for its icon in the stage strip.
+Color stageColor(StageId stage) => switch (stage) {
+  StageId.planning => const Color(0xFFE8608A),
+  StageId.pregnancy => const Color(0xFFFF6A5E),
+  StageId.baby => const Color(0xFFE0A100),
+  StageId.toddler => const Color(0xFF2A9E8F),
+  StageId.preschool => const Color(0xFFE07B39),
+  StageId.school => const Color(0xFF6C6FE0),
 };
 
 /// Nestiy's pose for each stage of the journey. (Poses with a prop for each stage, such as an
@@ -54,47 +68,53 @@ class StageIcon extends StatelessWidget {
 }
 
 class CategoryMeta {
-  const CategoryMeta(this.id, this.label, this.hint, this.pose);
+  const CategoryMeta(this.id, this.label, this.hint, this.pose, this._tint);
   final RecordCategory id;
   final String label;
   final String hint;
   final NestiyPose pose;
+  final Color Function() _tint;
 
-  /// The neutral inner panel behind the picture (follows the light / dark theme).
-  Color get tint => CooColors.soft;
+  /// The soft colour behind the picture (follows the light / dark theme).
+  Color get tint => _tint();
   Widget art(double size) => NestiyImage(pose, size: size);
 }
 
-const List<CategoryMeta> categories = [
+final List<CategoryMeta> categories = [
   CategoryMeta(
     RecordCategory.health,
     'Health & scans',
     'Check-ups, scans, test results',
     NestiyPose.listening,
+    () => CooColors.peachSoft,
   ),
   CategoryMeta(
     RecordCategory.vaccines,
     'Vaccines',
     'Every dose, with date',
     NestiyPose.wink,
+    () => CooColors.tealSoft,
   ),
   CategoryMeta(
     RecordCategory.growth,
     'Growth',
     'Weight, height, head size',
     NestiyPose.flying,
+    () => CooColors.sunSoft,
   ),
   CategoryMeta(
     RecordCategory.milestones,
     'Milestones',
     'Firsts worth remembering',
     NestiyPose.celebrate,
+    () => CooColors.pinkSoft,
   ),
   CategoryMeta(
     RecordCategory.documents,
     'Documents',
     'Certificates, IDs, school forms',
     NestiyPose.working,
+    () => CooColors.lilacSoft,
   ),
 ];
 

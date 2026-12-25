@@ -69,7 +69,10 @@ class _FamilyScreenState extends State<FamilyScreen> {
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.symmetric(vertical: 20),
-            decoration: Puffy.tile(radius: CooRadius.lg),
+            decoration: Puffy.tile(
+              radius: CooRadius.lg,
+              tint: stageTint[stage],
+            ),
             child: Column(
               children: [
                 Row(

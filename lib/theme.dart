@@ -15,6 +15,7 @@ class CooPalette {
     required this.tealSoft,
     required this.lilacSoft,
     required this.peachSoft,
+    required this.pinkSoft,
     required this.cream,
     required this.ink,
     required this.muted,
@@ -33,24 +34,33 @@ class CooPalette {
 
   final Brightness brightness;
   final Color brand, brandDark, brandSoft;
-  final Color sun, sunSoft, teal, tealSoft, lilacSoft, peachSoft, cream;
+  final Color sun,
+      sunSoft,
+      teal,
+      tealSoft,
+      lilacSoft,
+      peachSoft,
+      pinkSoft,
+      cream;
   final Color ink, muted, line, soft, page, surface, danger, warning;
   final Color fieldBorder, hint, chipBorder, checkRing, shadow;
 
-  // Puffy tiles (as My Wallet and My Holiday, Dec 2026): a neutral near-white page, raised tiles,
-  // neutral inner panels, and Nestiy green for actions. The soft tints are all neutral now.
+  // Puffy tiles (as My Wallet and My Holiday, Dec 2026): a neutral near-white page, raised tiles and
+  // Nestiy green for actions, with Coo's soft pastel panels behind Nestiy (owner, 25 Dec 2026:
+  // keep the earlier colourfulness): peach, sun, teal, pink, lilac and cream.
   static const light = CooPalette(
     brightness: Brightness.light,
     brand: Color(0xFF2F8F4E),
     brandDark: Color(0xFF166534),
     brandSoft: Color(0xFFE9F6EC),
     sun: Color(0xFFD65A0F),
-    sunSoft: Color(0xFFF6F6F6),
+    sunSoft: Color(0xFFFFF2CC),
     teal: Color(0xFF2E9B57),
-    tealSoft: Color(0xFFF6F6F6),
-    lilacSoft: Color(0xFFF6F6F6),
-    peachSoft: Color(0xFFF6F6F6),
-    cream: Color(0xFFF6F6F6),
+    tealSoft: Color(0xFFE8F7F4),
+    lilacSoft: Color(0xFFE7E9FF),
+    peachSoft: Color(0xFFFFE3DC),
+    pinkSoft: Color(0xFFFFEFF3),
+    cream: Color(0xFFFFF6EE),
     ink: Color(0xFF212121),
     muted: Color(0xFF64748B),
     line: Color(0xFFE8E8E8),
@@ -73,12 +83,13 @@ class CooPalette {
     brandDark: Color(0xFF86EFAC),
     brandSoft: Color(0xFF1C3324),
     sun: Color(0xFFFB923C),
-    sunSoft: Color(0xFF1C2420),
+    sunSoft: Color(0xFF362E1C),
     teal: Color(0xFF5EE08A),
-    tealSoft: Color(0xFF1C2420),
-    lilacSoft: Color(0xFF1C2420),
-    peachSoft: Color(0xFF1C2420),
-    cream: Color(0xFF1C2420),
+    tealSoft: Color(0xFF1C3330),
+    lilacSoft: Color(0xFF2A2B42),
+    peachSoft: Color(0xFF3A2925),
+    pinkSoft: Color(0xFF3A2430),
+    cream: Color(0xFF2A231F),
     ink: Color(0xFFECEFEC),
     muted: Color(0xFFA7B2AA),
     line: Color(0xFF323A35),
@@ -109,6 +120,7 @@ abstract final class CooColors {
   static Color get tealSoft => _p.tealSoft;
   static Color get lilacSoft => _p.lilacSoft;
   static Color get peachSoft => _p.peachSoft;
+  static Color get pinkSoft => _p.pinkSoft;
   static Color get cream => _p.cream;
   static Color get ink => _p.ink;
   static Color get muted => _p.muted;
@@ -248,19 +260,28 @@ ThemeData buildCooTheme(CooPalette p) {
 /// The puffy tiles (`docs/puffy-tiles/README.md` in My Wallet): a soft raised pillow on the plain
 /// page, with a gentle top-to-bottom gradient, a fine outline, a 3 px darker lip and a soft shadow.
 abstract final class Puffy {
-  static BoxDecoration tile({double radius = 22, bool shadow = true}) =>
-      BoxDecoration(
-        borderRadius: BorderRadius.circular(radius),
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: CooTheme.isDark
-              ? const [Color(0xFF242B28), Color(0xFF1B211E)]
-              : const [Color(0xFFF3F3F3), Color(0xFFFFFFFF)],
-        ),
-        border: PuffyRim(dark: CooTheme.isDark),
-        boxShadow: shadows(shadow: shadow),
-      );
+  /// [tint]: the same pillow in one of Coo's soft colours.
+  static BoxDecoration tile({
+    double radius = 22,
+    bool shadow = true,
+    Color? tint,
+  }) => BoxDecoration(
+    borderRadius: BorderRadius.circular(radius),
+    gradient: LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: tint != null
+          ? [
+              Color.lerp(tint, Colors.black, CooTheme.isDark ? 0.10 : 0.03)!,
+              tint,
+            ]
+          : CooTheme.isDark
+          ? const [Color(0xFF242B28), Color(0xFF1B211E)]
+          : const [Color(0xFFF3F3F3), Color(0xFFFFFFFF)],
+    ),
+    border: PuffyRim(dark: CooTheme.isDark),
+    boxShadow: shadows(shadow: shadow),
+  );
 
   /// The lip (3 px, no blur) and the soft shadow under a tile.
   static List<BoxShadow> shadows({bool shadow = true}) => [
@@ -282,18 +303,23 @@ abstract final class Puffy {
   ];
 
   /// A neutral square inside a tile (pictures, icons).
-  static BoxDecoration inset({double radius = 16}) => BoxDecoration(
-    borderRadius: BorderRadius.circular(radius),
-    color: CooTheme.isDark ? const Color(0xFF1C2420) : const Color(0xFFF6F6F6),
-    boxShadow: [
-      BoxShadow(
-        color: CooTheme.isDark
-            ? const Color(0x1AFFFFFF)
-            : const Color(0xFFE8E8E8),
-        spreadRadius: 1,
-      ),
-    ],
-  );
+  static BoxDecoration inset({double radius = 16, Color? color}) =>
+      BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        color:
+            color ??
+            (CooTheme.isDark
+                ? const Color(0xFF1C2420)
+                : const Color(0xFFF6F6F6)),
+        boxShadow: [
+          BoxShadow(
+            color: CooTheme.isDark
+                ? const Color(0x1AFFFFFF)
+                : const Color(0xFFE8E8E8),
+            spreadRadius: 1,
+          ),
+        ],
+      );
 
   /// Pills and chips: near-white with a fine outline and a small soft shadow.
   static BoxDecoration pill() => BoxDecoration(

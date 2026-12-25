@@ -145,7 +145,7 @@ class _CategoryTile extends StatelessWidget {
               Container(
                 height: 120,
                 alignment: Alignment.center,
-                decoration: Puffy.inset(radius: 14),
+                decoration: Puffy.inset(radius: 14, color: meta.tint),
                 child: meta.art(100),
               ),
               const SizedBox(height: 8),

@@ -200,7 +200,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   width: 270,
                   height: 270,
                   alignment: Alignment.center,
-                  decoration: Puffy.tile(radius: 135),
+                  decoration: Puffy.tile(
+                    radius: 135,
+                    tint: CooColors.peachSoft,
+                  ),
                   child: const NestiyImage(
                     NestiyPose.hello,
                     size: 230,

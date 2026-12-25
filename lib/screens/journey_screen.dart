@@ -313,12 +313,14 @@ class _StageBarDelegate extends SliverPersistentHeaderDelegate {
                     children: [
                       Column(
                         children: [
-                          StageIcon(
-                            stage: s.id,
-                            size: 26,
-                            color: s.id == selected
-                                ? CooColors.brand
-                                : CooColors.muted,
+                          Opacity(
+                            // Each stage in its own colour; the others fade a little.
+                            opacity: s.id == selected ? 1 : 0.55,
+                            child: StageIcon(
+                              stage: s.id,
+                              size: 26,
+                              color: stageColor(s.id),
+                            ),
                           ),
                           const SizedBox(height: 6),
                           Text(
@@ -435,7 +437,7 @@ class _StageOverview extends StatelessWidget {
           width: double.infinity,
           alignment: Alignment.bottomCenter,
           padding: const EdgeInsets.only(bottom: 12),
-          decoration: Puffy.tile(),
+          decoration: Puffy.tile(tint: stageTint[stage]),
           child: StageScene(stage: stage, size: 130),
         ),
         const SizedBox(height: 14),
