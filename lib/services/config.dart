@@ -28,11 +28,11 @@ class AppConfig {
   /// website's own client, which nestiy.com names in `auth.php?action=config`. Coo's own iOS and
   /// Android clients must be in that same Google Cloud project (NestiyWebPage, 599386397163).
   ///
-  /// This is the iOS OAuth client for com.nestiy.coo. Until it exists, the Google button is hidden
-  /// on iPhone. When adding it, also add its reversed ID as a URL scheme in ios/Runner/Info.plist.
+  /// This is the iOS OAuth client for com.nestiy.coo ("Coo iOS", Dec 2026). It is also in
+  /// ios/Runner/Info.plist, as GIDClientID and (reversed) as a URL scheme: change them together.
   static const String googleIosClientId = String.fromEnvironment(
     'GOOGLE_IOS_CLIENT_ID',
-    defaultValue: '',
+    defaultValue: '599386397163-8c130vq42ua2lbu49saf7eoubt1nftio.apps.googleusercontent.com',
   );
 
   /// Android needs an Android OAuth client for com.nestiy.coo with the SHA-1 of the key the app is
