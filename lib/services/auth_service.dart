@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -313,4 +314,17 @@ class AuthService extends ChangeNotifier {
     final r = Random.secure();
     return List.generate(length, (_) => chars[r.nextInt(chars.length)]).join();
   }
+}
+
+/// What to show when Google sign-in fails, with Google's own number so it can be traced
+/// (10 = the package name or SHA-1 of the Android OAuth client doesn't match the app).
+String googleErrorText(PlatformException e) {
+  // Release builds shorten Google's class name ("c2: 10: "), so look for the number after any name.
+  final m = RegExp(r'(?:^|\s|:)\s*(\d{1,5})\s*:')
+      .firstMatch('${e.message ?? ''} ${e.details ?? ''}');
+  final code = m?.group(1);
+  if (e.code == 'network_error' || code == '7') {
+    return 'No connection to Google. Check your internet and try again.';
+  }
+  return 'Google sign-in didn’t work (code ${code ?? e.code}). Please try again.';
 }

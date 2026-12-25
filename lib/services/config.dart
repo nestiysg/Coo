@@ -36,10 +36,11 @@ class AppConfig {
   );
 
   /// Android needs an Android OAuth client for com.nestiy.coo with the SHA-1 of the key the app is
-  /// signed with (for Google Play: Play Console, App integrity, App signing key).
+  /// signed with (for Google Play: Play Console, App integrity, App signing key). The owner made it
+  /// ("Coo Android", Dec 2026), so it works in installs from Google Play, not in the test APK from GitHub.
   static const bool googleAndroidReady = bool.fromEnvironment(
     'GOOGLE_ANDROID_READY',
-    defaultValue: false,
+    defaultValue: true,
   );
 
   /// Shows every sign-in button, for design previews only (they can't sign in on the web).

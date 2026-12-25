@@ -93,6 +93,21 @@ void main() {
       await _shot(tester, '10-sources-$mode');
     }, skip: _out == null);
 
+    testWidgets('capture account question $mode', (tester) async {
+      await pumpApp(tester, phone: phone);
+      await tapText(tester, 'Start our journey');
+      await tester.enterText(find.byType(TextField).first, 'Sam');
+      await tester.pump();
+      await tapText(tester, 'Continue');
+      await tapText(tester, 'We’re expecting');
+      await tapText(tester, 'Continue');
+      await tapText(tester, 'Choose a date');
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      await tapText(tester, 'Open our journey');
+      await _shot(tester, '11-account-$mode');
+    }, skip: _out == null);
+
     testWidgets('capture baby $mode', (tester) async {
       final app = await pumpApp(tester, phone: phone);
       await openSample(tester, born: true);

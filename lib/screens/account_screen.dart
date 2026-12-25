@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -64,6 +65,8 @@ class _AccountScreenState extends State<AccountScreen> {
       if (ok) _finished();
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
+    } on PlatformException catch (e) {
+      if (mounted) setState(() => _error = googleErrorText(e));
     } catch (e) {
       if (mounted) {
         setState(() => _error = 'Sign-in didn’t work. Please try again.');
@@ -106,6 +109,19 @@ class _AccountScreenState extends State<AccountScreen> {
               surfaceTintColor: Colors.transparent,
               title: Text('Nestiy account', style: CooText.heading),
             ),
+      // Always in sight, however many sign-in buttons there are.
+      bottomNavigationBar: widget.prompt
+          ? SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 6, 24, 10),
+                child: CooButton(
+                  label: 'Not now',
+                  kind: ButtonKind.ghost,
+                  onPressed: _busy ? null : widget.onDone,
+                ),
+              ),
+            )
+          : null,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
@@ -215,14 +231,6 @@ class _AccountScreenState extends State<AccountScreen> {
                 ),
               ],
             ),
-            if (widget.prompt) ...[
-              const SizedBox(height: 10),
-              CooButton(
-                label: 'Not now',
-                kind: ButtonKind.ghost,
-                onPressed: _busy ? null : widget.onDone,
-              ),
-            ],
           ],
         ),
       ),

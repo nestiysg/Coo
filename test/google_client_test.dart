@@ -1,6 +1,9 @@
 import 'dart:io';
 
+import 'package:coo/services/auth_service.dart';
 import 'package:coo/services/config.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// On iPhone, Google returns to the app through a URL scheme made from the client ID. If the two
@@ -16,6 +19,27 @@ void main() {
     expect(
       plist,
       contains('<string>com.googleusercontent.apps.$reversed</string>'),
+    );
+  });
+
+  test('Android and iPhone both offer Google', () {
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    for (final p in [TargetPlatform.android, TargetPlatform.iOS]) {
+      debugDefaultTargetPlatformOverride = p;
+      expect(AppConfig.googleSignInAvailable, isTrue, reason: '$p');
+    }
+  });
+
+  test('a failed Google sign-in shows Google’s number', () {
+    expect(
+      googleErrorText(
+        PlatformException(code: 'sign_in_failed', message: 'c2: 10: '),
+      ),
+      contains('code 10'),
+    );
+    expect(
+      googleErrorText(PlatformException(code: 'network_error')),
+      contains('No connection'),
     );
   });
 }

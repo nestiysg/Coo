@@ -159,6 +159,12 @@ void main() {
 
       // Coo asks once to save the journey to a Nestiy account.
       expect(find.text('Keep Bean’s journey safe'), findsOneWidget);
+      expect(find.text('Continue with Google'), findsOneWidget);
+      expect(
+        find.text('Not now').hitTestable(),
+        findsOneWidget,
+        reason: 'in sight without scrolling',
+      );
       await tapText(tester, 'Not now');
       expect(find.text('Bean’s journey'), findsOneWidget);
       expect(find.text('This week’s steps'), findsOneWidget);

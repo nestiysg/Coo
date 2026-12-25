@@ -32,11 +32,10 @@ Welcome to Coo! See what's next each week, log feeds in one tap, and keep your f
 **Users and permissions** → your service account → **App permissions → Add app → Coo** → tick *View app
 information* and *Release apps to testing tracks*. After that, tell me "Release Play test".
 
-## 4. Turn on Google sign-in for Android
-1. Play Console → Coo → **App integrity → App signing**: copy the **SHA-1** of the *App signing key*.
-2. https://console.cloud.google.com/apis/credentials → project **NestiyWebPage** → **Create credentials →
-   OAuth client ID → Android**. Name `Coo Android`, package `com.nestiy.coo`, paste the SHA-1.
-3. Tell me "Android Google done" and I'll switch the button on in the next build.
+## 4. Google sign-in for Android (done)
+The client **Coo Android** is in Google Cloud, project **NestiyWebPage**, with the SHA-1 of the *App signing
+key*. It works only in Coo installed from Google Play, not in the test APK from GitHub. If sign-in shows
+**code 10**, the package name or SHA-1 doesn't match.
 
 ## 5. Store listing (Grow → Store presence → Main store listing)
 
@@ -73,7 +72,7 @@ EVERY RECORD IN ONE PLACE
 
 YOURS TO KEEP
 • Start without an account: everything stays on your phone
-• Or sign in with your Nestiy account to save your journey and use it on another phone
+• Or sign in with Google or email to save your journey and use it on another phone
 • Delete your data or your account in the app at any time
 • Light and dark themes
 • Free, with no ads
@@ -101,7 +100,7 @@ Questions? hello@nestiy.com
 ## 7. Data safety
 
 - Collects or shares user data: **Yes** (when someone signs in). Encrypted in transit: **Yes**.
-- Account creation: username and password (add OAuth once Google sign-in is on).
+- Account creation: **username and password** and **OAuth** (Google).
 - Delete account URL: `https://www.nestiy.com/delete-account.html`
 
 For each: **Collected** yes, **Shared** no, **Optional**, for **App functionality** (and **Account
