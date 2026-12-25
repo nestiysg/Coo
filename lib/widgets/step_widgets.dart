@@ -25,64 +25,67 @@ class HeroStepCard extends StatelessWidget {
     return InkWell(
       onTap: () => openStep(context, step.id),
       borderRadius: BorderRadius.circular(CooRadius.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 230,
-            decoration: BoxDecoration(
-              color: stageTint[step.stage],
-              borderRadius: BorderRadius.circular(CooRadius.md),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(10, 10, 10, 14),
+        decoration: Puffy.tile(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              height: 210,
+              decoration: Puffy.inset(),
+              child: Stack(
+                children: [
+                  Positioned(
+                    top: 12,
+                    left: 12,
+                    child: StatusBadge(resolved: resolved, today: today),
+                  ),
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: StageScene(stage: step.stage, size: 150),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            child: Stack(
+            const SizedBox(height: 12),
+            Row(
               children: [
-                Positioned(
-                  top: 12,
-                  left: 12,
-                  child: StatusBadge(resolved: resolved, today: today),
-                ),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: StageScene(stage: step.stage, size: 130),
+                Expanded(
+                  child: Text(
+                    step.title,
+                    style: CooText.bodyBold.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
+                if (step.priority == Priority.must)
+                  Text('★ Must-do', style: CooText.smallBold),
               ],
             ),
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  step.title,
-                  style: CooText.bodyBold.copyWith(fontWeight: FontWeight.w700),
-                ),
+            Text(
+              step.summary,
+              style: CooText.small.copyWith(color: CooColors.muted),
+            ),
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '${resolved.tasksDone} of ${resolved.taskTotal}',
+                    style: CooText.smallBold,
+                  ),
+                  TextSpan(
+                    text: ' tasks done',
+                    style: CooText.small.copyWith(color: CooColors.muted),
+                  ),
+                ],
               ),
-              if (step.priority == Priority.must)
-                Text('★ Must-do', style: CooText.smallBold),
-            ],
-          ),
-          Text(
-            step.summary,
-            style: CooText.small.copyWith(color: CooColors.muted),
-          ),
-          Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: '${resolved.tasksDone} of ${resolved.taskTotal}',
-                  style: CooText.smallBold,
-                ),
-                TextSpan(
-                  text: ' tasks done',
-                  style: CooText.small.copyWith(color: CooColors.muted),
-                ),
-              ],
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -100,53 +103,54 @@ class MiniStepCard extends StatelessWidget {
     return InkWell(
       onTap: () => openStep(context, step.id),
       borderRadius: BorderRadius.circular(CooRadius.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 130,
-            decoration: BoxDecoration(
-              color: stageTint[step.stage],
-              borderRadius: BorderRadius.circular(CooRadius.md),
-            ),
-            child: Stack(
-              children: [
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
-                    child: StageScene(stage: step.stage, size: 64),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
+        decoration: Puffy.tile(radius: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              height: 116,
+              decoration: Puffy.inset(radius: 14),
+              child: Stack(
+                children: [
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: StageScene(stage: step.stage, size: 78),
+                    ),
                   ),
-                ),
-                Positioned(
-                  top: 8,
-                  left: 8,
-                  right: 8,
-                  child: Align(
-                    alignment: Alignment.topLeft,
-                    child: StatusBadge(resolved: resolved, today: today),
+                  Positioned(
+                    top: 8,
+                    left: 8,
+                    right: 8,
+                    child: Align(
+                      alignment: Alignment.topLeft,
+                      child: StatusBadge(resolved: resolved, today: today),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            step.title,
-            style: CooText.smallBold,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          Text(
-            resolved.taskTotal == 0
-                ? 'Your own step'
-                : '${resolved.tasksDone} of ${resolved.taskTotal} tasks done',
-            style: CooText.caption.copyWith(
-              color: CooColors.muted,
-              fontWeight: FontWeight.w600,
+            const SizedBox(height: 8),
+            Text(
+              step.title,
+              style: CooText.smallBold,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
-          ),
-        ],
+            Text(
+              resolved.taskTotal == 0
+                  ? 'Your own step'
+                  : '${resolved.tasksDone} of ${resolved.taskTotal} tasks done',
+              style: CooText.caption.copyWith(
+                color: CooColors.muted,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

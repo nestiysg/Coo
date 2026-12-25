@@ -72,6 +72,7 @@ flutter:
 
   assets:
     - assets/brand/
+    - assets/nestiy/
 
   fonts:
     - family: PlusJakartaSans

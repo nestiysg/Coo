@@ -6,7 +6,7 @@ import '../data/engine.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import '../theme.dart';
-import '../widgets/characters.dart';
+import '../widgets/nestiy.dart';
 import '../widgets/step_widgets.dart';
 import '../widgets/ui.dart';
 
@@ -46,7 +46,7 @@ class CalendarScreen extends StatelessWidget {
           ),
           if (groups.isEmpty)
             const EmptyState(
-              art: CooBird(size: 110),
+              art: NestiyImage(NestiyPose.rest, size: 120),
               title: 'Nothing scheduled',
               body: 'New steps will appear here as they come up.',
             ),

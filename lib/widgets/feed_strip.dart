@@ -68,41 +68,43 @@ class _NextFeedStripState extends State<NextFeedStrip> {
       sub =
           'Due ${formatClock(due)}${side == null ? '' : ' · offer the ${sideLabel(side).toLowerCase()} side'}';
     }
-    return Material(
-      color: late ? CooColors.brandSoft : CooColors.sunSoft,
-      borderRadius: BorderRadius.circular(CooRadius.md),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(CooRadius.md),
-        onTap: widget.onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: Row(
-            children: [
-              Icon(
-                Icons.child_care_rounded,
-                color: late ? CooColors.brandDark : CooColors.ink,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: CooText.bodyBold.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: late ? CooColors.brandDark : CooColors.ink,
-                      ),
-                    ),
-                    Text(
-                      sub,
-                      style: CooText.small.copyWith(color: CooColors.muted),
-                    ),
-                  ],
+    return DecoratedBox(
+      decoration: Puffy.tile(radius: CooRadius.md),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(CooRadius.md),
+          onTap: widget.onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.child_care_rounded,
+                  color: late ? CooColors.warning : CooColors.brand,
                 ),
-              ),
-              const Icon(Icons.chevron_right_rounded),
-            ],
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: CooText.bodyBold.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: late ? CooColors.warning : CooColors.ink,
+                        ),
+                      ),
+                      Text(
+                        sub,
+                        style: CooText.small.copyWith(color: CooColors.muted),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded),
+              ],
+            ),
           ),
         ),
       ),

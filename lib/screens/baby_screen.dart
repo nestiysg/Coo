@@ -10,12 +10,13 @@ import '../data/models.dart';
 import '../data/store.dart';
 import '../services/feed_reminders.dart';
 import '../theme.dart';
-import '../widgets/characters.dart';
+import '../widgets/nestiy.dart';
 import '../widgets/live_clock.dart';
 import '../widgets/ui.dart';
 
-const _breastColor = Color(0xFFFF7A6B);
-const _bottleColor = Color(0xFF2A9E8F);
+// Breast feeds in Nestiy green, bottles in sky blue (as My Wallet's chart colours).
+const _breastColor = Color(0xFF2E9B57);
+const _bottleColor = Color(0xFF2B8FD6);
 
 /// Feeding and growth, for after the baby is born: open it and log a feed in one tap.
 class BabyScreen extends StatefulWidget {
@@ -56,7 +57,7 @@ class _BabyScreenState extends State<BabyScreen> {
           children: [
             Text('Baby', style: CooText.display),
             EmptyState(
-              art: const PipBird(size: 120, sleep: true, tuft: false),
+              art: const NestiyImage(NestiyPose.sleeping, size: 130),
               title: 'Feeding and growth start when ${p.childName} arrives',
               body: 'Then you can log feeds in one tap, get a reminder before the next one, and follow weight and height here.',
             ),
@@ -160,16 +161,13 @@ class _NextFeedCard extends StatelessWidget {
     final (String headline, Color tone) = switch (mins) {
       null => ('Log the first feed', CooColors.ink),
       > 0 => ('in ${formatMinutes(mins)}', CooColors.ink),
-      > -5 => ('Due now', CooColors.brandDark),
-      _ => ('${formatMinutes(-mins)} late', CooColors.brandDark),
+      > -5 => ('Due now', CooColors.warning),
+      _ => ('${formatMinutes(-mins)} late', CooColors.warning),
     };
 
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: CooColors.brandSoft,
-        borderRadius: BorderRadius.circular(CooRadius.lg),
-      ),
+      decoration: Puffy.tile(radius: CooRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -201,7 +199,7 @@ class _NextFeedCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const CooBird(size: 76),
+              const NestiyImage(NestiyPose.wink, size: 84),
             ],
           ),
           if (last != null) ...[
@@ -215,10 +213,7 @@ class _NextFeedCard extends StatelessWidget {
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: CooColors.white,
-                borderRadius: BorderRadius.circular(99),
-              ),
+              decoration: Puffy.pill(),
               child: Text(
                 'Offer the ${sideLabel(side).toLowerCase()} side first',
                 style: CooText.caption.copyWith(color: CooColors.brandDark),

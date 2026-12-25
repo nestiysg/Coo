@@ -90,13 +90,15 @@ class CooChip extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      child: Material(
-        color: selected ? CooColors.ink : CooColors.white,
-        shape: StadiumBorder(
-          side: BorderSide(
-            color: selected ? CooColors.ink : CooColors.chipBorder,
-          ),
-        ),
+      // Puffy pills: near-white with a fine outline; the chosen one is green.
+      child: DecoratedBox(
+        decoration: selected
+            ? BoxDecoration(
+                borderRadius: BorderRadius.circular(99),
+                gradient: Puffy.gloss,
+                boxShadow: Puffy.greenGlow,
+              )
+            : Puffy.pill(),
         child: InkWell(
           customBorder: const StadiumBorder(),
           onTap: onTap,
@@ -105,7 +107,7 @@ class CooChip extends StatelessWidget {
             child: Text(
               label,
               style: CooText.smallBold.copyWith(
-                color: selected ? CooColors.white : CooColors.ink,
+                color: selected ? CooColors.onBrand : CooColors.ink,
               ),
             ),
           ),
@@ -129,11 +131,8 @@ class RoundIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: CooColors.white,
-      shape: const CircleBorder(),
-      elevation: 2,
-      shadowColor: CooColors.shadow,
+    return DecoratedBox(
+      decoration: Puffy.pill(),
       child: IconButton(
         tooltip: tooltip,
         icon: Icon(icon, size: 18, color: CooColors.ink),
@@ -237,11 +236,7 @@ class CooCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: padding,
-    decoration: BoxDecoration(
-      color: CooColors.white,
-      borderRadius: BorderRadius.circular(CooRadius.md),
-      border: Border.all(color: CooColors.line),
-    ),
+    decoration: Puffy.tile(radius: CooRadius.md),
     child: child,
   );
 }
@@ -302,7 +297,7 @@ class StatusBadge extends StatelessWidget {
         r.end != null
             ? 'Overdue · was due ${formatShort(r.end!, today)}'
             : 'Overdue',
-        CooColors.brandDark,
+        CooColors.warning,
       ),
       StepStatus.catchup => ('Before you joined · done?', CooColors.muted),
       StepStatus.due => (
@@ -320,17 +315,7 @@ class StatusBadge extends StatelessWidget {
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: CooColors.white,
-        borderRadius: BorderRadius.circular(99),
-        boxShadow: [
-          BoxShadow(
-            color: CooColors.shadow,
-            blurRadius: 6,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: Puffy.pill(),
       child: Text(text, style: CooText.caption.copyWith(color: fg)),
     );
   }

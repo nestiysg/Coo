@@ -88,13 +88,22 @@ class VaultScreen extends StatelessWidget {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: 'Add a record',
-        backgroundColor: CooColors.brand,
-        foregroundColor: CooColors.onBrand,
-        shape: const CircleBorder(),
-        onPressed: () => openNewRecord(context),
-        child: const Icon(Icons.add_rounded, size: 28),
+      // My Wallet's green + button with a soft green glow.
+      floatingActionButton: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          boxShadow: Puffy.greenGlow,
+        ),
+        child: FloatingActionButton(
+          tooltip: 'Add a record',
+          backgroundColor: CooColors.brand,
+          foregroundColor: CooColors.onBrand,
+          elevation: 0,
+          highlightElevation: 0,
+          shape: const CircleBorder(),
+          onPressed: () => openNewRecord(context),
+          child: const Icon(Icons.add_rounded, size: 28),
+        ),
       ),
     );
   }
@@ -127,29 +136,30 @@ class _CategoryTile extends StatelessWidget {
             builder: (_) => VaultCategoryScreen(category: meta.id),
           ),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              height: 140,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: meta.tint,
-                borderRadius: BorderRadius.circular(CooRadius.md),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
+          decoration: Puffy.tile(radius: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                height: 120,
+                alignment: Alignment.center,
+                decoration: Puffy.inset(radius: 14),
+                child: meta.art(100),
               ),
-              child: meta.art(92),
-            ),
-            const SizedBox(height: 8),
-            Text(meta.label, style: CooText.bodyBold),
-            Text(
-              inCat.isEmpty
-                  ? meta.hint
-                  : '${inCat.length} record${inCat.length == 1 ? '' : 's'} · ${formatShort(latest!, today)}',
-              style: CooText.small.copyWith(color: CooColors.muted),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
+              const SizedBox(height: 8),
+              Text(meta.label, style: CooText.bodyBold),
+              Text(
+                inCat.isEmpty
+                    ? meta.hint
+                    : '${inCat.length} record${inCat.length == 1 ? '' : 's'} · ${formatShort(latest!, today)}',
+                style: CooText.small.copyWith(color: CooColors.muted),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
         ),
       ),
     );

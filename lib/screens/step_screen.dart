@@ -8,7 +8,7 @@ import '../data/models.dart';
 import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/art.dart';
-import '../widgets/characters.dart';
+import '../widgets/nestiy.dart';
 import '../widgets/own_step_sheet.dart';
 import '../widgets/ui.dart';
 import 'new_record_screen.dart';
@@ -33,7 +33,7 @@ class StepScreen extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(backgroundColor: CooColors.white),
         body: const EmptyState(
-          art: CooBird(size: 100),
+          art: NestiyImage(NestiyPose.oops, size: 110),
           title: 'Step not found',
           body: 'This step may have been moved.',
         ),
@@ -54,15 +54,22 @@ class StepScreen extends StatelessWidget {
         slivers: [
           SliverToBoxAdapter(
             child: Container(
-              height: 290,
-              color: stageTint[step.stage],
+              height: 300,
+              margin: const EdgeInsets.fromLTRB(12, 0, 12, 0),
+              decoration: BoxDecoration(
+                color: CooColors.soft,
+                borderRadius: const BorderRadius.vertical(
+                  bottom: Radius.circular(28),
+                ),
+                boxShadow: Puffy.shadows(),
+              ),
               child: Stack(
                 children: [
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 14),
-                      child: StageScene(stage: step.stage, size: 150),
+                      child: StageScene(stage: step.stage, size: 180),
                     ),
                   ),
                   SafeArea(
@@ -103,11 +110,8 @@ class StepScreen extends StatelessWidget {
                       width: 52,
                       height: 52,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: CooColors.peachSoft,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const CooBird(size: 44),
+                      decoration: Puffy.inset(radius: 26),
+                      child: const NestiyImage(NestiyPose.talking, size: 46),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -115,7 +119,7 @@ class StepScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Guided by Coo',
+                            'Guided by Nestiy',
                             style: CooText.bodyBold.copyWith(
                               fontWeight: FontWeight.w700,
                             ),

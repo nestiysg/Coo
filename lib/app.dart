@@ -13,6 +13,7 @@ import 'screens/vault_screen.dart';
 import 'services/auth_service.dart';
 import 'services/theme_controller.dart';
 import 'theme.dart';
+import 'widgets/tab_bar.dart';
 
 class CooApp extends StatefulWidget {
   const CooApp({super.key});
@@ -125,46 +126,36 @@ class _HomeShellState extends State<HomeShell> {
     ];
     return Scaffold(
       body: IndexedStack(index: _index, children: tabs),
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: CooColors.line)),
-        ),
-        child: NavigationBar(
-          selectedIndex: _index,
-          onDestinationSelected: _go,
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.route_outlined),
-              selectedIcon: Icon(Icons.route),
-              label: 'Journey',
-              tooltip: '',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.child_care_outlined),
-              selectedIcon: Icon(Icons.child_care),
-              label: 'Baby',
-              tooltip: '',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.inventory_2_outlined),
-              selectedIcon: Icon(Icons.inventory_2),
-              label: 'Vault',
-              tooltip: '',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.calendar_month_outlined),
-              selectedIcon: Icon(Icons.calendar_month),
-              label: 'Calendar',
-              tooltip: '',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.people_outline),
-              selectedIcon: Icon(Icons.people),
-              label: 'Family',
-              tooltip: '',
-            ),
-          ],
-        ),
+      bottomNavigationBar: CooTabBar(
+        selected: _index,
+        onSelect: _go,
+        tabs: const [
+          CooTab(
+            label: 'Journey',
+            icon: Icons.route_outlined,
+            activeIcon: Icons.route,
+          ),
+          CooTab(
+            label: 'Baby',
+            icon: Icons.child_care_outlined,
+            activeIcon: Icons.child_care,
+          ),
+          CooTab(
+            label: 'Vault',
+            icon: Icons.inventory_2_outlined,
+            activeIcon: Icons.inventory_2,
+          ),
+          CooTab(
+            label: 'Calendar',
+            icon: Icons.calendar_month_outlined,
+            activeIcon: Icons.calendar_month,
+          ),
+          CooTab(
+            label: 'Family',
+            icon: Icons.people_outline,
+            activeIcon: Icons.people,
+          ),
+        ],
       ),
     );
   }

@@ -13,7 +13,8 @@ import '../services/sync_service.dart';
 import '../services/theme_controller.dart';
 import '../theme.dart';
 import '../widgets/country_picker.dart';
-import '../widgets/characters.dart';
+import '../widgets/art.dart';
+import '../widgets/nestiy.dart';
 import '../widgets/ui.dart';
 
 class FamilyScreen extends StatefulWidget {
@@ -68,20 +69,13 @@ class _FamilyScreenState extends State<FamilyScreen> {
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.symmetric(vertical: 20),
-            decoration: BoxDecoration(
-              color: CooColors.cream,
-              borderRadius: BorderRadius.circular(CooRadius.lg),
-            ),
+            decoration: Puffy.tile(radius: CooRadius.lg),
             child: Column(
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    const CooBird(size: 92),
-                    StagePip(stage: stage, size: 64),
-                    const BoBird(size: 92, wave: true),
-                  ],
+                  children: [NestiyImage(stagePose(stage), size: 120)],
                 ),
                 const SizedBox(height: 8),
                 Text(profile.childName, style: CooText.title),

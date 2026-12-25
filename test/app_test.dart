@@ -10,6 +10,8 @@ import 'package:coo/services/reminder_controller.dart';
 import 'package:coo/services/sync_service.dart';
 import 'package:coo/services/theme_controller.dart';
 import 'package:coo/widgets/live_clock.dart';
+import 'package:coo/widgets/nestiy.dart';
+import 'package:coo/widgets/tab_bar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -43,6 +45,7 @@ Future<TestApp> pumpApp(
   FakeNestiy? server,
 }) async {
   cooLiveClock = false;
+  cooMotion = false;
   tester.view.physicalSize = const Size(390 * 3, 844 * 3);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
@@ -105,7 +108,7 @@ Future<void> scrollTo(WidgetTester tester, String text) async {
 /// Taps a tab in the bottom navigation bar.
 Future<void> tapTab(WidgetTester tester, String label) async {
   await tester.tap(
-    find.descendant(of: find.byType(NavigationBar), matching: find.text(label)),
+    find.descendant(of: find.byType(CooTabBar), matching: find.text(label)),
   );
   await tester.pumpAndSettle();
 }
@@ -374,7 +377,7 @@ void main() {
       expect(
         Theme.of(tester.element(find.text('Appearance')))
             .scaffoldBackgroundColor,
-        CooPalette.dark.surface,
+        CooPalette.dark.page,
       );
 
       await tapText(tester, 'Light');
@@ -383,7 +386,7 @@ void main() {
       expect(
         Theme.of(tester.element(find.text('Appearance')))
             .scaffoldBackgroundColor,
-        CooPalette.light.surface,
+        CooPalette.light.page,
       );
 
       await tapText(tester, 'Auto');

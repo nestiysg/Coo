@@ -8,7 +8,7 @@ import '../data/models.dart';
 import '../data/store.dart';
 import '../theme.dart';
 import '../widgets/art.dart';
-import '../widgets/characters.dart';
+import '../widgets/nestiy.dart';
 import '../widgets/feed_strip.dart';
 import '../widgets/own_step_sheet.dart';
 import '../widgets/step_widgets.dart';
@@ -132,7 +132,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
                   const SectionTitle('This week’s steps'),
                   if (week.isEmpty)
                     const EmptyState(
-                      art: CooBird(size: 110, wave: true),
+                      art: NestiyImage(NestiyPose.celebrate, size: 120),
                       title: 'You’re all caught up',
                       body: 'Nothing needs doing this week. I’ll let you know when the next step opens.',
                     )
@@ -282,7 +282,7 @@ class _StageBarDelegate extends SliverPersistentHeaderDelegate {
   ) {
     return Container(
       decoration: BoxDecoration(
-        color: CooColors.white,
+        color: CooColors.page,
         border: Border(bottom: BorderSide(color: CooColors.line)),
       ),
       child: ListView(
@@ -302,9 +302,9 @@ class _StageBarDelegate extends SliverPersistentHeaderDelegate {
                     border: Border(
                       bottom: BorderSide(
                         color: s.id == selected
-                            ? CooColors.ink
+                            ? CooColors.brand
                             : Colors.transparent,
-                        width: 2,
+                        width: 3,
                       ),
                     ),
                   ),
@@ -313,9 +313,12 @@ class _StageBarDelegate extends SliverPersistentHeaderDelegate {
                     children: [
                       Column(
                         children: [
-                          Opacity(
-                            opacity: s.id == selected ? 1 : 0.6,
-                            child: StagePip(stage: s.id, size: 30),
+                          StageIcon(
+                            stage: s.id,
+                            size: 26,
+                            color: s.id == selected
+                                ? CooColors.brand
+                                : CooColors.muted,
                           ),
                           const SizedBox(height: 6),
                           Text(
@@ -432,11 +435,8 @@ class _StageOverview extends StatelessWidget {
           width: double.infinity,
           alignment: Alignment.bottomCenter,
           padding: const EdgeInsets.only(bottom: 12),
-          decoration: BoxDecoration(
-            color: stageTint[stage],
-            borderRadius: BorderRadius.circular(CooRadius.md),
-          ),
-          child: StageScene(stage: stage, size: 110),
+          decoration: Puffy.tile(),
+          child: StageScene(stage: stage, size: 130),
         ),
         const SizedBox(height: 14),
         Text(info.label, style: CooText.title),

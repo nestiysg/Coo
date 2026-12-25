@@ -1,111 +1,100 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
 import '../theme.dart';
-import 'characters.dart';
+import 'nestiy.dart';
 
-/// Soft background behind each stage's art (follows the light / dark theme).
+/// Background behind each stage's picture: the neutral inner panel of the puffy tiles
+/// (follows the light / dark theme).
 Map<StageId, Color> get stageTint => {
-  StageId.planning: CooColors.cream,
-  StageId.pregnancy: CooColors.peachSoft,
-  StageId.baby: CooColors.sunSoft,
-  StageId.toddler: CooColors.tealSoft,
-  StageId.preschool: CooColors.brandSoft,
-  StageId.school: CooColors.lilacSoft,
+  for (final s in StageId.values) s: CooColors.soft,
 };
 
-/// A small scene of the bird family for each stage, used on hero cards.
+/// Nestiy's pose for each stage of the journey. (Poses with a prop for each stage, such as an
+/// egg, a bottle or a school bag, are still to be drawn and approved in Admin > Mascot.)
+NestiyPose stagePose(StageId stage) => switch (stage) {
+  StageId.planning => NestiyPose.thinking,
+  StageId.pregnancy => NestiyPose.idea,
+  StageId.baby => NestiyPose.sleeping,
+  StageId.toddler => NestiyPose.party,
+  StageId.preschool => NestiyPose.generic,
+  StageId.school => NestiyPose.travel,
+};
+
+/// The stage's picture on hero cards: Nestiy in the stage's pose.
 class StageScene extends StatelessWidget {
   const StageScene({super.key, required this.stage, this.size = 120});
   final StageId stage;
   final double size;
 
   @override
-  Widget build(BuildContext context) {
-    final small = size * 0.6;
-    final children = switch (stage) {
-      StageId.planning => [
-        BoBird(size: small, wave: true),
-        Egg(size: size * 0.5),
-        CooBird(size: small),
-      ],
-      StageId.pregnancy => [
-        CooBird(size: size, acc: const {Accessory.bow, Accessory.steth}),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Egg(size: size * 0.55, cracked: true),
-        ),
-      ],
-      StageId.baby => [
-        CooBird(size: size),
-        PipBird(size: small, sleep: true, tuft: false),
-      ],
-      StageId.toddler => [BoBird(size: size, wave: true), PipBird(size: small)],
-      StageId.preschool => [
-        PipBird(size: size * 0.75, acc: const {Accessory.bow}, wave: true),
-        CooBird(size: size),
-      ],
-      StageId.school => [
-        BoBird(size: small, wave: true),
-        PipBird(size: size * 0.8, acc: const {Accessory.bag, Accessory.cap}),
-        CooBird(size: small),
-      ],
-    };
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: children,
-    );
-  }
+  Widget build(BuildContext context) =>
+      NestiyImage(stagePose(stage), size: size);
+}
+
+/// A small line icon for each stage, used in the stage strip at the top of the Journey.
+IconData stageIcon(StageId stage) => switch (stage) {
+  StageId.planning => Icons.favorite_border_rounded,
+  StageId.pregnancy => Icons.egg_outlined,
+  StageId.baby => Icons.child_friendly_outlined,
+  StageId.toddler => Icons.toys_outlined,
+  StageId.preschool => Icons.palette_outlined,
+  StageId.school => Icons.backpack_outlined,
+};
+
+class StageIcon extends StatelessWidget {
+  const StageIcon({super.key, required this.stage, this.size = 26, this.color});
+  final StageId stage;
+  final double size;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) =>
+      Icon(stageIcon(stage), size: size, color: color ?? CooColors.muted);
 }
 
 class CategoryMeta {
-  const CategoryMeta(this.id, this.label, this.hint, this._tint, this.art);
+  const CategoryMeta(this.id, this.label, this.hint, this.pose);
   final RecordCategory id;
   final String label;
   final String hint;
-  final Color Function() _tint;
+  final NestiyPose pose;
 
-  /// Follows the light / dark theme.
-  Color get tint => _tint();
-  final Widget Function(double size) art;
+  /// The neutral inner panel behind the picture (follows the light / dark theme).
+  Color get tint => CooColors.soft;
+  Widget art(double size) => NestiyImage(pose, size: size);
 }
 
-final List<CategoryMeta> categories = [
+const List<CategoryMeta> categories = [
   CategoryMeta(
     RecordCategory.health,
     'Health & scans',
     'Check-ups, scans, test results',
-    () => CooColors.peachSoft,
-    (s) => CooBird(size: s, acc: const {Accessory.bow, Accessory.steth}),
+    NestiyPose.listening,
   ),
   CategoryMeta(
     RecordCategory.vaccines,
     'Vaccines',
     'Every dose, with date',
-    () => CooColors.tealSoft,
-    (s) => BoBird(size: s),
+    NestiyPose.wink,
   ),
   CategoryMeta(
     RecordCategory.growth,
     'Growth',
     'Weight, height, head size',
-    () => CooColors.sunSoft,
-    (s) => PipBird(size: s),
+    NestiyPose.flying,
   ),
   CategoryMeta(
     RecordCategory.milestones,
     'Milestones',
     'Firsts worth remembering',
-    () => CooColors.cream,
-    (s) => Egg(size: s, cracked: true, peek: true),
+    NestiyPose.celebrate,
   ),
   CategoryMeta(
     RecordCategory.documents,
     'Documents',
     'Certificates, IDs, school forms',
-    () => CooColors.lilacSoft,
-    (s) => PipBird(size: s, acc: const {Accessory.bag}),
+    NestiyPose.working,
   ),
 ];
 

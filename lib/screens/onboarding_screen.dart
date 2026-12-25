@@ -5,7 +5,7 @@ import '../data/dates.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import '../theme.dart';
-import '../widgets/characters.dart';
+import '../widgets/nestiy.dart';
 import '../widgets/country_picker.dart';
 import '../widgets/ui.dart';
 
@@ -147,13 +147,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Text('Explore a sample family', style: CooText.title),
               const SizedBox(height: 12),
               ListTile(
-                leading: const Egg(size: 44, cracked: true),
+                leading: const NestiyImage(NestiyPose.idea, size: 48),
                 title: Text('Expecting', style: CooText.bodyBold),
                 subtitle: const Text('24 weeks pregnant'),
                 onTap: () => Navigator.pop(c, false),
               ),
               ListTile(
-                leading: const PipBird(size: 44),
+                leading: const NestiyImage(NestiyPose.sleeping, size: 48),
                 title: Text('With a newborn', style: CooText.bodyBold),
                 subtitle: const Text('6 weeks old, with feeds and growth'),
                 onTap: () => Navigator.pop(c, true),
@@ -168,7 +168,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _welcome(BuildContext context) {
     return Scaffold(
-      backgroundColor: CooColors.cream,
+      backgroundColor: CooColors.page,
       body: SafeArea(
         child: Column(
           children: [
@@ -176,7 +176,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const CooLogo(size: 30),
+                Image.asset(
+                  'assets/brand/nestiy_logo_mark.png',
+                  width: 34,
+                  height: 34,
+                  semanticLabel: 'Nestiy',
+                ),
                 const SizedBox(width: 8),
                 Text(
                   'coo',
@@ -190,32 +195,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             const SizedBox(height: 24),
             SizedBox(
               height: 300,
-              width: 342,
-              child: Stack(
-                children: [
-                  const Positioned(
-                    left: 0,
-                    top: 10,
-                    child: BoBird(size: 120, wave: true),
+              child: Center(
+                child: Container(
+                  width: 270,
+                  height: 270,
+                  alignment: Alignment.center,
+                  decoration: Puffy.tile(radius: 135),
+                  child: const NestiyImage(
+                    NestiyPose.hello,
+                    size: 230,
+                    float: true,
                   ),
-                  const Positioned(right: 0, top: 0, child: CooBird(size: 130)),
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    top: 150,
-                    child: Column(
-                      children: [
-                        const Egg(size: 86, cracked: true, peek: true),
-                        Transform.translate(
-                          offset: const Offset(0, -38),
-                          child: const Nest(width: 230),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
+            const SizedBox(height: 8),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(
@@ -284,19 +278,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     for (final (s, art, title, sub) in [
       (
         _Situation.planning,
-        const Egg(size: 56),
+        const NestiyImage(NestiyPose.thinking, size: 60),
         'We’re planning a baby',
         'Get ready before pregnancy',
       ),
       (
         _Situation.expecting,
-        const Egg(size: 56, cracked: true),
+        const NestiyImage(NestiyPose.idea, size: 60),
         'We’re expecting',
         'Week-by-week pregnancy steps',
       ),
       (
         _Situation.born,
-        const PipBird(size: 56),
+        const NestiyImage(NestiyPose.celebrate, size: 60),
         'Our child is here',
         'From newborn to school',
       ),
@@ -438,7 +432,7 @@ class _Guide extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.end,
     children: [
-      const CooBird(size: 64),
+      const NestiyImage(NestiyPose.talking, size: 66),
       const SizedBox(width: 10),
       Expanded(
         child: Container(
@@ -477,14 +471,10 @@ class _Option extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     selected: selected,
     button: true,
-    child: Material(
-      color: selected ? CooColors.soft : CooColors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(CooRadius.md),
-        side: BorderSide(
-          color: selected ? CooColors.ink : CooColors.chipBorder,
-          width: selected ? 2 : 1,
-        ),
+    child: DecoratedBox(
+      // A puffy tile; the chosen one gets a green outline.
+      decoration: Puffy.tile(radius: CooRadius.md).copyWith(
+        border: selected ? Border.all(color: CooColors.brand, width: 2) : null,
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(CooRadius.md),
