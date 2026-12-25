@@ -1,16 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
+import 'baby_icon.dart';
 
 class CooTab {
   const CooTab({
     required this.label,
-    required this.icon,
-    required this.activeIcon,
-  });
+    this.icon,
+    this.activeIcon,
+    this.baby = false,
+  }) : assert(baby || (icon != null && activeIcon != null));
   final String label;
-  final IconData icon;
-  final IconData activeIcon;
+  final IconData? icon;
+  final IconData? activeIcon;
+
+  /// Draws Coo's swaddled-baby icon instead of a Material icon.
+  final bool baby;
 }
 
 /// My Wallet's floating tab bar on the Puffy tiles look: a raised white pill with a highlight that
@@ -162,11 +167,13 @@ class _TabItem extends StatelessWidget {
             duration: const Duration(milliseconds: 250),
             curve: Curves.easeOutBack,
             scale: active ? 1.12 : 1,
-            child: Icon(
-              active ? tab.activeIcon : tab.icon,
-              size: 22,
-              color: color,
-            ),
+            child: tab.baby
+                ? SwaddledBabyIcon(color: color, size: 22, filled: active)
+                : Icon(
+                    active ? tab.activeIcon : tab.icon,
+                    size: 22,
+                    color: color,
+                  ),
           ),
           const SizedBox(height: 3),
           Text(

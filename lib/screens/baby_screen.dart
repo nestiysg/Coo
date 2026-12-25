@@ -157,6 +157,14 @@ class _NextFeedCard extends StatelessWidget {
     final last = lastFeed(store.feeds);
     final due = nextFeedDue(store.feeds, interval);
     final side = nextSide(store.feeds);
+    // Which button was used for the last feed, so it can be marked "Last time".
+    final lastBottle = last?.type == FeedType.bottle;
+    final lastLeft =
+        last?.type == FeedType.breast &&
+        (last?.side == BreastSide.left || last?.side == BreastSide.both);
+    final lastRight =
+        last?.type == FeedType.breast &&
+        (last?.side == BreastSide.right || last?.side == BreastSide.both);
     final mins = due?.difference(now).inMinutes;
     final (String headline, Color tone) = switch (mins) {
       null => ('Log the first feed', CooColors.ink),
@@ -220,12 +228,13 @@ class _NextFeedCard extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: 14),
+          SizedBox(height: lastLeft || lastRight || lastBottle ? 22 : 14),
           Row(
             children: [
               Expanded(
                 child: _BigButton(
                   label: 'Left',
+                  usedLast: lastLeft,
                   icon: Icons.chevron_left_rounded,
                   color: _breastColor,
                   highlighted: side == BreastSide.left,
@@ -236,6 +245,7 @@ class _NextFeedCard extends StatelessWidget {
               Expanded(
                 child: _BigButton(
                   label: 'Right',
+                  usedLast: lastRight,
                   icon: Icons.chevron_right_rounded,
                   color: _breastColor,
                   highlighted: side == BreastSide.right,
@@ -248,6 +258,7 @@ class _NextFeedCard extends StatelessWidget {
                   label: 'Bottle',
                   icon: Icons.local_drink_outlined,
                   color: _bottleColor,
+                  usedLast: lastBottle,
                   onTap: () => _showBottleSheet(context),
                 ),
               ),
@@ -273,6 +284,7 @@ class _BigButton extends StatelessWidget {
     required this.color,
     required this.onTap,
     this.highlighted = false,
+    this.usedLast = false,
   });
   final String label;
   final IconData icon;
@@ -280,39 +292,92 @@ class _BigButton extends StatelessWidget {
   final VoidCallback onTap;
   final bool highlighted;
 
+  /// Marks the button used for the last feed with a "Last time" tag.
+  final bool usedLast;
+
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
-    label: label == 'Bottle'
-        ? 'Log a bottle feed'
-        : 'Start feeding on the ${label.toLowerCase()} side',
+    label:
+        (label == 'Bottle'
+            ? 'Log a bottle feed'
+            : 'Start feeding on the ${label.toLowerCase()} side') +
+        (usedLast ? ', used last time' : ''),
     excludeSemantics: true,
-    child: Material(
-      color: highlighted ? color : CooColors.white,
-      borderRadius: BorderRadius.circular(CooRadius.md),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(CooRadius.md),
-        onTap: onTap,
-        child: Container(
-          height: 72,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(CooRadius.md),
-            border: Border.all(color: color, width: 1.5),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, color: highlighted ? CooColors.onBrand : color),
-              Text(
-                label,
-                style: CooText.bodyBold.copyWith(
-                  color: highlighted ? CooColors.onBrand : color,
-                  fontWeight: FontWeight.w700,
+    child: Stack(
+      clipBehavior: Clip.none,
+      children: [
+        _button(),
+        if (usedLast)
+          Positioned(
+            top: -10,
+            left: 0,
+            right: 0,
+            child: Center(
+              key: ValueKey('last-time-$label'),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: CooColors.ink,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.history_rounded,
+                        size: 12,
+                        color: CooColors.white,
+                      ),
+                      const SizedBox(width: 3),
+                      Text(
+                        'Last time',
+                        style: CooText.caption.copyWith(
+                          color: CooColors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ],
+            ),
           ),
+      ],
+    ),
+  );
+
+  Widget _button() => Material(
+    color: highlighted ? color : CooColors.white,
+    borderRadius: BorderRadius.circular(CooRadius.md),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(CooRadius.md),
+      onTap: onTap,
+      child: Container(
+        height: 72,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(CooRadius.md),
+          border: Border.all(color: color, width: 1.5),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: highlighted ? CooColors.onBrand : color),
+            Text(
+              label,
+              style: CooText.bodyBold.copyWith(
+                color: highlighted ? CooColors.onBrand : color,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
         ),
       ),
     ),
