@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:coo/app.dart';
 import 'package:coo/data/models.dart';
 import 'package:coo/data/store.dart';
@@ -12,6 +14,8 @@ import 'package:coo/services/theme_controller.dart';
 import 'package:coo/widgets/live_clock.dart';
 import 'package:coo/widgets/nestiy.dart';
 import 'package:coo/widgets/tab_bar.dart';
+import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/rendering.dart' show OffsetLayer;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -393,6 +397,56 @@ void main() {
       expect(CooTheme.isDark, isTrue, reason: 'the phone is in dark mode');
     },
   );
+
+  // Pinned headers and painters decide for themselves when to redraw, so they can keep the old
+  // colours: every tab must look the same after a switch as when opened in that theme.
+  testWidgets('switching the theme recolours every tab completely', (
+    tester,
+  ) async {
+    Future<List<Uint8List>> shots(CooThemeMode start, CooThemeMode end) async {
+      final app = await pumpApp(tester);
+      app.theme.setMode(start);
+      await tester.pumpAndSettle();
+      await openSample(tester, born: true);
+      final out = <Uint8List>[];
+      for (final tab in ['Journey', 'Baby', 'Vault', 'Calendar', 'Family']) {
+        await tapTab(tester, tab);
+        app.theme.setMode(start);
+        await tester.pumpAndSettle();
+        app.theme.setMode(end);
+        await tester.pumpAndSettle();
+        final view = tester.binding.renderViews.first;
+        out.add(
+          (await tester.runAsync(() async {
+            final image = await (view.debugLayer! as OffsetLayer).toImage(
+              Offset.zero & tester.view.physicalSize,
+              pixelRatio: 1 / 3,
+            );
+            final data = await image.toByteData();
+            image.dispose();
+            return data!.buffer.asUint8List();
+          }))!,
+        );
+      }
+      await tester.pumpWidget(const SizedBox());
+      return out;
+    }
+
+    for (final (from, to) in [
+      (CooThemeMode.light, CooThemeMode.dark),
+      (CooThemeMode.dark, CooThemeMode.light),
+    ]) {
+      final fresh = await shots(to, to);
+      final switched = await shots(from, to);
+      for (var i = 0; i < fresh.length; i++) {
+        expect(
+          listEquals(switched[i], fresh[i]),
+          isTrue,
+          reason: 'tab ${i + 1}, ${from.name} to ${to.name}',
+        );
+      }
+    }
+  });
 
   testWidgets('auto: changes when the phone switches while Coo is open', (
     tester,

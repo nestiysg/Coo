@@ -265,6 +265,9 @@ class _StageBarDelegate extends SliverPersistentHeaderDelegate {
   final StageId now;
   final ValueChanged<StageId> onSelect;
 
+  /// The theme it was built for. A pinned header is only rebuilt when [shouldRebuild] says so.
+  final CooPalette palette = CooTheme.palette;
+
   @override
   double get minExtent => 84;
   @override
@@ -272,7 +275,9 @@ class _StageBarDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   bool shouldRebuild(_StageBarDelegate old) =>
-      old.selected != selected || old.now != now;
+      old.selected != selected ||
+      old.now != now ||
+      !identical(old.palette, palette);
 
   @override
   Widget build(

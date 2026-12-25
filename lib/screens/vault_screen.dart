@@ -326,6 +326,7 @@ class GrowthChart extends StatelessWidget {
 class _LinePainter extends CustomPainter {
   _LinePainter(this.points);
   final List<({double x, double y})> points;
+  final CooPalette palette = CooTheme.palette;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -368,5 +369,6 @@ class _LinePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_LinePainter old) => old.points != points;
+  bool shouldRepaint(_LinePainter old) =>
+      old.points != points || !identical(old.palette, palette);
 }

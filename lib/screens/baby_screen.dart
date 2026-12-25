@@ -912,6 +912,7 @@ class _GrowthPainter extends CustomPainter {
   _GrowthPainter(this.points, this.color);
   final List<({double x, double y})> points;
   final Color color;
+  final CooPalette palette = CooTheme.palette;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -956,7 +957,8 @@ class _GrowthPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GrowthPainter old) => old.points != points;
+  bool shouldRepaint(_GrowthPainter old) =>
+      old.points != points || !identical(old.palette, palette);
 }
 
 /* ───────────── Sheets ───────────── */
