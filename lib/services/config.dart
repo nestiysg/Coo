@@ -16,8 +16,9 @@ class AppConfig {
 
   static const String supportEmail = 'hello@nestiy.com';
 
-  /// Sign in with Apple needs the "Sign In with Apple" capability on the com.nestiy.coo app ID. The TestFlight workflow turns this on
-  /// only when the provisioning profile includes the capability. (nestiy.com already accepts Coo.)
+  /// Sign in with Apple needs the "Sign In with Apple" capability on the com.nestiy.coo app ID.
+  /// The TestFlight workflow turns this on only when the provisioning profile includes the
+  /// capability. (nestiy.com already accepts Coo.)
   static const bool appleSignInReady = bool.fromEnvironment(
     'COO_APPLE_SIGN_IN',
     defaultValue: false,

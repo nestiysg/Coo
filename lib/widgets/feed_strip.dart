@@ -7,6 +7,7 @@ import '../data/dates.dart';
 import '../data/feeding.dart';
 import '../data/store.dart';
 import '../theme.dart';
+import 'baby_icon.dart';
 import 'live_clock.dart';
 
 /// A one-line "Next feed in 25 min" shortcut to the Baby tab, shown on the Journey.
@@ -82,9 +83,9 @@ class _NextFeedStripState extends State<NextFeedStrip> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(
               children: [
-                Icon(
-                  Icons.child_care_rounded,
+                SwaddledBabyIcon(
                   color: late ? CooColors.warning : CooColors.brand,
+                  filled: true,
                 ),
                 const SizedBox(width: 12),
                 Expanded(

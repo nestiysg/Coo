@@ -62,8 +62,10 @@ class HeroStepCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (step.priority == Priority.must)
+                if (step.priority == Priority.must) ...[
+                  const SizedBox(width: 12),
                   Text('★ Must-do', style: CooText.smallBold),
+                ],
               ],
             ),
             Text(
@@ -127,7 +129,11 @@ class MiniStepCard extends StatelessWidget {
                     right: 8,
                     child: Align(
                       alignment: Alignment.topLeft,
-                      child: StatusBadge(resolved: resolved, today: today),
+                      child: StatusBadge(
+                        resolved: resolved,
+                        today: today,
+                        compact: true,
+                      ),
                     ),
                   ),
                 ],

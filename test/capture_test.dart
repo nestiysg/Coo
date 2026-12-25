@@ -89,13 +89,19 @@ void main() {
     }, skip: _out == null);
 
     testWidgets('capture baby $mode', (tester) async {
-      await pumpApp(tester, phone: phone);
+      final app = await pumpApp(tester, phone: phone);
       await openSample(tester, born: true);
       if (find.text('Not now').evaluate().isNotEmpty)
         await tapText(tester, 'Not now');
       await _shot(tester, '6-journey-baby-$mode');
       await tapTab(tester, 'Baby');
       await _shot(tester, '7-baby-$mode');
+      // A family that is behind: overdue badges, long titles.
+      app.store.updateProfile((p) => p.copyWith(birthDate: '2026-08-10'));
+      await tapTab(tester, 'Journey');
+      await tester.drag(find.text('This week’s steps'), const Offset(0, -220));
+      await tester.pumpAndSettle();
+      await _shot(tester, '8-journey-overdue-$mode');
     }, skip: _out == null);
   }
 }

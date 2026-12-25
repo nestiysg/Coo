@@ -284,9 +284,17 @@ class EmptyState extends StatelessWidget {
 
 /// The little white pill on cards: "Due by 10 Dec", "Overdue", "✓ Done"…
 class StatusBadge extends StatelessWidget {
-  const StatusBadge({super.key, required this.resolved, required this.today});
+  const StatusBadge({
+    super.key,
+    required this.resolved,
+    required this.today,
+    this.compact = false,
+  });
   final ResolvedStep resolved;
   final IsoDate today;
+
+  /// Shorter words for the small cards, so the badge stays on one line above Nestiy.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -294,12 +302,15 @@ class StatusBadge extends StatelessWidget {
     final (String text, Color fg) = switch (r.status) {
       StepStatus.done => ('✓ Done', CooColors.teal),
       StepStatus.overdue => (
-        r.end != null
+        r.end != null && !compact
             ? 'Overdue · was due ${formatShort(r.end!, today)}'
             : 'Overdue',
         CooColors.warning,
       ),
-      StepStatus.catchup => ('Before you joined · done?', CooColors.muted),
+      StepStatus.catchup => (
+        compact ? 'Before you joined' : 'Before you joined · done?',
+        CooColors.muted,
+      ),
       StepStatus.due => (
         r.end != null ? 'Due by ${formatShort(r.end!, today)}' : 'Due now',
         CooColors.ink,
