@@ -16,28 +16,26 @@ class AppConfig {
 
   static const String supportEmail = 'hello@nestiy.com';
 
-  /// Sign in with Apple needs the "Sign In with Apple" capability on the com.nestiy.coo app ID,
-  /// and com.nestiy.coo in the website's apple_client_ids. The TestFlight workflow turns this on
-  /// only when the provisioning profile includes the capability.
+  /// Sign in with Apple needs the "Sign In with Apple" capability on the com.nestiy.coo app ID. The TestFlight workflow turns this on
+  /// only when the provisioning profile includes the capability. (nestiy.com already accepts Coo.)
   static const bool appleSignInReady = bool.fromEnvironment(
     'COO_APPLE_SIGN_IN',
     defaultValue: false,
   );
 
-  /// Google sign-in: the Android "web" client shared with My Grocery and My Wallet
-  /// (nestiy.com accepts its tokens: google_app_client_ids in the website's config.php).
-  static const String googleServerClientId =
-      '482392428890-n358j9emt3chvd4n9emi4vdmf3viubie.apps.googleusercontent.com';
-
-  /// The iOS OAuth client for com.nestiy.coo (Google Cloud Console, same project).
-  /// Until it exists, the Google button is hidden on iPhone. When adding it, also add its
-  /// reversed ID as a URL scheme in ios/Runner/Info.plist.
+  /// Google sign-in works as in My Wallet: the app asks Google for a token addressed to the
+  /// website's own client, which nestiy.com names in `auth.php?action=config`. Coo's own iOS and
+  /// Android clients must be in that same Google Cloud project (NestiyWebPage, 599386397163).
+  ///
+  /// This is the iOS OAuth client for com.nestiy.coo. Until it exists, the Google button is hidden
+  /// on iPhone. When adding it, also add its reversed ID as a URL scheme in ios/Runner/Info.plist.
   static const String googleIosClientId = String.fromEnvironment(
     'GOOGLE_IOS_CLIENT_ID',
     defaultValue: '',
   );
 
-  /// Android needs an Android OAuth client for com.nestiy.coo with the signing key's SHA-1.
+  /// Android needs an Android OAuth client for com.nestiy.coo with the SHA-1 of the key the app is
+  /// signed with (for Google Play: Play Console, App integrity, App signing key).
   static const bool googleAndroidReady = bool.fromEnvironment(
     'GOOGLE_ANDROID_READY',
     defaultValue: false,

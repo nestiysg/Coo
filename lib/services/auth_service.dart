@@ -152,12 +152,7 @@ class AuthService extends ChangeNotifier {
 
   /// Returns false if the person closed the Google sheet.
   Future<bool> signInWithGoogle({String? country}) async {
-    _google ??= GoogleSignIn(
-      scopes: const ['email', 'profile'],
-      clientId: AppConfig.isIOS ? AppConfig.googleIosClientId : null,
-      serverClientId: AppConfig.googleServerClientId,
-    );
-    final google = _google!;
+    final google = await _googleClient();
     await google.signOut().catchError(
       (_) => null,
     ); // always show the account picker
@@ -175,6 +170,23 @@ class AuthService extends ChangeNotifier {
     });
     await _finish(res);
     return true;
+  }
+
+  // The token is addressed to the website's own Google client; the website says which one it is.
+  Future<GoogleSignIn> _googleClient() async {
+    if (_google != null) return _google!;
+    final cfg = await api.get('auth', 'config');
+    final serverClientId = (cfg['googleClientId'] as String?) ?? '';
+    if (serverClientId.isEmpty) {
+      throw ApiException(
+        'Google sign-in is not set up on the Nestiy website yet.',
+      );
+    }
+    return _google = GoogleSignIn(
+      scopes: const ['email', 'profile'],
+      clientId: AppConfig.isIOS ? AppConfig.googleIosClientId : null,
+      serverClientId: serverClientId,
+    );
   }
 
   /// Returns false if the person closed the Apple sheet.
