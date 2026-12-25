@@ -26,6 +26,6 @@ family (Coo, Bo, Pip) is gone.
 - The official Nestiy logo stays on the welcome screen, sign-in and splash.
 - Screens for reviews: `COO_CAPTURE=<dir> flutter test test/capture_test.dart` (light and dark).
   `coo-compare-light.png` / `coo-compare-dark.png` here: before and after.
-- `masters/coo-*.png`: the 10 approved Coo poses at 1024 px, background cut away. coo-blocks was cut
-  again here (its own background was a shaded magenta with a floor shadow, and the website tool left a hole
-  under the tummy). The WebSite chat copies these into `brand/bramble/`.
+- `masters/coo-*.png`: the 10 approved Coo poses at 1024 px, background cut away (coo-blocks and coo-sticker
+  redrawn and approved again on 25 Dec 2026 for a plain background and a bigger sticker). The WebSite
+  chat keeps them in `brand/bramble/`.
