@@ -52,6 +52,13 @@ android {
         }
     }
 
+    // Android's lint tool crashes on google_sign_in_android's Java (NoSuchMethodError in its own
+    // JavaDocParser), which stops release builds. It's only a static check: `flutter analyze` and
+    // the tests still cover Coo's code. Try removing this after updating the Android Gradle plugin.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             signingConfig =
